@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>2027-台南豆乳雞×阿財牛肉湯約會｜旅遊企劃與群組投票</title>
-  <meta name="description" content="1/2 (六) 上午 3 選 1 → 14:25 歸仁大德路豆乳雞 → 中西區全步行 → 17:48 阿財牛肉湯 → 晚上 3 選 1">
+  <meta name="description" content="1/2 (六) 南紡逛街輕食 → 14:25 歸仁大德路豆乳雞 → 青山茶行 → 頑番拍貼＆17:00 雪花秀 → 晚上 3 選 1 → 19:30 壓軸阿財牛肉湯">
   <meta property="og:title" content="2027-台南豆乳雞×阿財牛肉湯約會｜旅遊企劃與群組投票">
-  <meta property="og:description" content="1/2 (六) 上午 3 選 1 → 14:25 歸仁大德路豆乳雞 → 中西區全步行 → 17:48 阿財牛肉湯 → 晚上 3 選 1">
+  <meta property="og:description" content="1/2 (六) 南紡逛街輕食 → 14:25 歸仁大德路豆乳雞 → 青山茶行 → 頑番拍貼＆17:00 雪花秀 → 晚上 3 選 1 → 19:30 壓軸阿財牛肉湯">
   <meta property="og:image" content="og-cover.jpg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <style>
 /* Trip Planner Kit — Editorial Travel-Zine Stylesheet (Offline-First, 4 Theme Presets) */
 
@@ -729,7 +730,7 @@ body.view-guest .organizer-only {
   display: none !important;
 }
 
-/* Offline SVG Route Map */
+/* Interactive Leaflet & Offline SVG Route Map */
 .route-map-card {
   margin-bottom: 12px;
 }
@@ -739,17 +740,177 @@ body.view-guest .organizer-only {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+}
+.route-map-head > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+.route-map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.route-view-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.route-view-btn {
+  min-height: 34px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.route-view-btn:hover {
+  background: var(--surface-soft);
+}
+.route-view-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.route-map-canvas {
+  width: 100%;
+  height: 440px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  background: #e8eff2;
+}
+@media (max-width: 640px) {
+  .route-map-canvas {
+    height: 340px;
+  }
+}
+.route-stop-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 8px;
+}
+.route-stop-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px 4px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.route-stop-pill:hover,
+.route-stop-pill.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+.route-stop-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.map-pin-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 2.5px solid #fff;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(20, 35, 50, 0.35);
+}
+.map-pin-stay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  transform: rotate(45deg);
+  border: 2.5px solid #fff;
+  background: #2d6a4f;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(20, 35, 50, 0.35);
+}
+.map-pin-stay > span {
+  transform: rotate(-45deg);
+}
+.locked-vote-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px;
+  margin-top: 8px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  font-size: 0.84rem;
 }
 #route-map-svg svg {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
   background: var(--surface-soft);
 }
 .map-node {
   cursor: pointer;
+}
+.leaflet-popup-content {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.45;
+  margin: 10px 12px;
+}
+.map-popup-title {
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+.map-popup-meta {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+.map-popup-link {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+  text-decoration: none;
 }
 
 /* Couple switcher & A/B decision rows */
@@ -813,7 +974,7 @@ body.view-guest .organizer-only {
     <header class="hero">
       <div class="hero-kicker" id="hero-kicker">SLOW TRAVEL</div>
       <h1 id="hero-title">2027-台南豆乳雞×阿財牛肉湯約會</h1>
-      <p class="hero-sub" id="hero-subtitle">1/2 (六) 上午 3 選 1 → 14:25 歸仁大德路豆乳雞 → 中西區全步行 → 17:48 阿財牛肉湯 → 晚上 3 選 1</p>
+      <p class="hero-sub" id="hero-subtitle">1/2 (六) 南紡逛街輕食 → 14:25 歸仁大德路豆乳雞 → 青山茶行 → 頑番拍貼＆17:00 雪花秀 → 晚上 3 選 1 → 19:30 壓軸阿財牛肉湯</p>
       <div class="hero-meta" id="hero-meta"></div>
       <div class="hero-actions">
         <a class="btn btn-light btn-sm" href="#vote">開始投票</a>
@@ -824,7 +985,7 @@ body.view-guest .organizer-only {
 
     <div class="briefing-slot">
       <!-- REFRESH_BRIEFING_START -->
-      <div class="briefing-card"><div><strong>台南中西區 即時預報</strong>｜目標日 2027-01-02：13.6–21.8°C、降雨 0.0 mm、最大陣風 38.2 km/h。</div><div class="small muted">OSRM 路況：嘉義市→奇美博物館：76.6 km／約 65 分（+20% 緩衝約 78 分）；奇美→歸仁大德路豆乳雞：11.1 km／約 18 分（+20% 緩衝約 22 分）；歸仁→海安路地下停車場：11.5 km／約 16 分（+20% 緩衝約 19 分）</div><div class="small muted">更新時間：2026-12-28 11:09:44 +0800</div></div>
+      <div class="briefing-card"><div><strong>台南中西區 即時預報</strong>｜目標日 2027-01-02：13.6–21.8°C、降雨 0.0 mm、最大陣風 38.2 km/h。</div><div class="small muted">OSRM 路況：嘉義市→南紡購物中心：67.6 km／約 56 分（+20% 緩衝約 67 分）；南紡→歸仁大德路豆乳雞：8.5 km／約 12 分（+20% 緩衝約 14 分）；歸仁→海安路地下停車場：11.5 km／約 16 分（+20% 緩衝約 19 分）</div><div class="small muted">更新時間：2026-12-28 12:39:50 +0800</div></div>
       <!-- REFRESH_BRIEFING_END -->
     </div>
 
@@ -905,11 +1066,19 @@ body.view-guest .organizer-only {
       <div class="tabs" id="itin-tabs"></div>
       <div class="card route-map-card" id="route-map-wrap" style="display:none;">
         <div class="route-map-head">
-          <strong>離線路線示意圖</strong>
-          <a class="btn btn-outline btn-sm" id="route-gmaps-link" target="_blank" rel="noopener noreferrer">在 Google Maps 開啟路線</a>
+          <div>
+            <strong id="route-map-title">互動路線地圖</strong>
+            <span class="small muted" id="route-map-summary"></span>
+          </div>
+          <div class="route-map-actions">
+            <div class="route-view-btns" id="route-view-btns"></div>
+            <a class="btn btn-outline btn-sm" id="route-gmaps-link" target="_blank" rel="noopener noreferrer">Google Maps 導航路線</a>
+          </div>
         </div>
-        <div id="route-map-svg"></div>
-        <div class="small muted" id="route-map-detail">點選圖上圓點可查看站點時間與提醒。</div>
+        <div id="route-map-canvas" class="route-map-canvas" aria-label="互動行程路線地圖"></div>
+        <div id="route-map-svg" style="display:none;"></div>
+        <div class="route-stop-strip" id="route-stop-strip"></div>
+        <div class="small muted" id="route-map-detail">點選地圖標記或下方站點膠囊，即可聚焦位置與查看提醒。</div>
       </div>
       <div id="itin-body"></div>
     </section>
@@ -949,7 +1118,7 @@ body.view-guest .organizer-only {
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script id="trip-data-json" type="application/json">
-{"schemaVersion": "1.0.0", "meta": {"projectName": "2027-台南豆乳雞×阿財牛肉湯約會", "subtitle": "1/2 (六) 上午 3 選 1 → 14:25 歸仁大德路豆乳雞 → 中西區全步行 → 17:48 阿財牛肉湯 → 晚上 3 選 1", "verifiedAt": "2026-12-28T11:08:00+08:00", "originRoute": "雲林虎尾出發 → 嘉義市接她 → 歸仁順路 → 海安路地下停車場", "hardRules": ["上午場吃 6–7 分飽輕食就好，留胃給 14:30 剛起鍋的歸仁豆乳雞與 17:48 阿財牛肉湯", "歸仁大德路無名豆乳雞 14:25 先到卡第一鍋（1/1 打 0933-351068 確認連假有擺攤）", "15:15 停妥海安路地下停車場後全步行不移車，剛好接上 17:00 寶可夢整點雪花秀", "晚上若選 Dark Mode Café，先回海安取車開 6 分鐘過去免吹冷風（1/1 查 IG 確認無不定休）"], "modeNotes": "雙人即時同步挑選版：切換上方「我／她」點選後約 6 秒自動同步到對方手機（也可點「立即同步」）。", "tripVibe": {"keywords": ["歸仁豆乳雞", "阿財牛肉湯", "吉伊卡哇＋卡比獸"], "wakeStyle": "balanced", "maxQueueMinutes": 20, "budgetTilt": "吃好喝滿＋互動小任務＋零繞路不移車", "luggageGapNote": "一日自駕免換宿；剛買的吉伊卡哇吊飾、伴手禮與防風外套放海安停車場車廂最輕鬆", "weatherFeelNote": "白天 21–22°C 晴暖舒服，17:00 後降至 13–15°C 又起風，洋蔥穿搭＋防風外套（想改汗蒸幕記得帶卸妝＋簡單保養品）", "partnerInterests": ["歸仁豆乳雞", "阿財牛肉湯", "日系可愛IP", "韓式拍貼機", "撸黑貓", "藝術特展", "韓式汗蒸幕"], "lineInviteText": "1/2（六）台南約會升級好啦！我把妳想吃的「歸仁大德路豆乳雞」排進去，而且完全不繞路，中午先去附近逛，14:25 準時卡第一鍋剛起鍋最脆，晚上再去喝熱呼呼的阿財牛肉湯！\n\n這個網頁可以同步看到彼此選了什麼，妳點進去切到「她」幫我挑「上午場 3 選 1」跟「晚上收尾 3 選 1」：\nhttps://yuanpaocho-arch.github.io/2027-tainan-date-trip/\n\n（白天 21–22°C 很舒服，傍晚降到 13–15°C 又起風記得帶防風外套；如果晚上想改汗蒸幕也直接勾 C～）"}, "sources": [{"label": "Open-Meteo 台南中西區即時預報（2027/01/02）", "url": "https://api.open-meteo.com/v1/forecast?latitude=22.9935&longitude=120.1970", "tier": "official_verified", "verifiedAt": "2026-12-28T10:01:00+08:00"}, {"label": "奇美博物館《埃及之王：法老》特展（至 2027/03/01）", "url": "https://www.chimeimuseum.org/", "tier": "official_verified", "verifiedAt": "2026-12-28T10:29:00+08:00"}, {"label": "臺南國家美術館《臺灣光譜》特展（至 2027/01/10）", "url": "https://www.momatainan.gov.tw/", "tier": "official_verified", "verifiedAt": "2026-12-28T10:10:00+08:00"}, {"label": "歸仁大德路無名豆乳雞（0933-351068）營業資訊", "url": "https://foodintainan.com.tw/", "tier": "third_party", "verifiedAt": "2026-12-28T10:24:00+08:00"}, {"label": "2026 寶可夢耶誕樂園（至 2027/01/03）", "url": "https://udn.com/", "tier": "third_party", "verifiedAt": "2026-12-28T10:10:00+08:00"}]}, "partySizes": [{"size": 2, "label": "2 人約會（單車自駕）", "defaultTransportId": "car_own", "note": "虎尾→嘉義接她→歸仁→中西區"}], "durations": [{"id": "1d0n", "label": "1/2 一日約會", "nights": 0, "calendarDays": 1, "summary": "09:00 虎尾出發、順時針玩完歸仁豆乳雞＋中西區全步行＋阿財熱湯。"}], "windows": [{"id": "win_0102", "label": "1/2（六）出發主選", "startDate": "2027-01-02", "endDate": "2027-01-02", "startWeekday": "六", "endWeekday": "六", "tag": "★已暫定", "note": "南國美週六開到 21:00＋小西門寶可夢 17:00–21:00 整點雪花秀", "specialInfo": "預報 13.6–21.8°C｜降雨 6%｜陣風 38.2 km/h"}], "transports": [{"id": "car_own", "name": "自用汽車（虎尾⇄嘉義⇄歸仁⇄台南來回約 230 km）", "shortLabel": "雙人自駕", "mode": "self-drive", "fitSizes": [2], "perPersonCost": 0, "perCarDailyRate": 0, "carDaysByDuration": {"1d0n": 1}, "fixedGroupCost": 0, "fuelByCarDays": {"1": 720}, "parkingPerCarPerDay": 320, "extraFixedCost": 240, "mainlandCars": 1, "note": "油資估 NT$720、海安停車場估 NT$320（下午＋晚上）、eTag 估 NT$240。", "sourceTier": "estimate"}], "stays": [], "venues": [{"id": "v_chimei", "name": "奇美博物館（＋仁德早午餐）", "category": "attraction", "area": "仁德區", "openHours": "09:30–17:30（週三休；園區 09:00–18:30 免費）", "closeTime": "17:30", "closedDays": ["三"], "priceRange": "園區免費／《埃及之王：法老》特展全票 NT$580", "mapUrl": "https://www.google.com/maps/search/?api=1&query=奇美博物館", "lat": 22.9347, "lng": 120.226, "sourceTier": "official_verified", "recommendBasis": "editor_pick", "queueRisk": "mid", "reservationNote": "若看特展須先線上購票＋Inline 預約快速入場", "insiderTip": "可先吃仁德森景澤或陸鄰陸街早午餐（6–7 分飽留胃）；不看特展也可免費拍歐風園區。"}, {"id": "v_mitsui", "name": "台南三井 Outlet", "category": "shopping", "area": "歸仁區", "openHours": "11:00–21:30", "closeTime": "21:30", "priceRange": "免費逛（輕食另計）", "mapUrl": "https://www.google.com/maps/search/?api=1&query=MITSUI+OUTLET+PARK+台南", "lat": 22.9245, "lng": 120.2856, "sourceTier": "official_verified", "recommendBasis": "editor_pick", "queueRisk": "low", "insiderTip": "高鐵台南站旁室內好逛免吹風，離歸仁大德路豆乳雞開車只要 10 分鐘！"}, {"id": "v_xinhua", "name": "新化老街＋大目降文化園區", "category": "attraction", "area": "新化區", "openHours": "全日開放（店家多為 10:00–18:00）", "closeTime": "18:00", "priceRange": "免費逛", "mapUrl": "https://www.google.com/maps/search/?api=1&query=新化老街", "lat": 23.0358, "lng": 120.3082, "sourceTier": "third_party", "recommendBasis": "local_classic", "queueRisk": "low", "insiderTip": "嘉義出發只要 50 分最省車程！逛巴洛克紅磚老街與日式宿舍群，離豆乳雞 12 分鐘。"}, {"id": "v_guiren_chicken", "name": "歸仁大德路無名豆乳雞", "category": "dining", "area": "歸仁區", "openHours": "14:30–17:00（限量賣完提早收，週一休）", "closeTime": "17:00", "closedDays": ["一"], "priceRange": "銅板價約 NT$100–200", "mapUrl": "https://www.google.com/maps/search/?api=1&query=歸仁大德路+無名豆乳雞", "lat": 22.9718, "lng": 120.2932, "sourceTier": "third_party", "recommendBasis": "threads_organic", "queueRisk": "high", "diningStyle": "takeout", "bestVisitWindow": "14:25 開賣前卡第一鍋", "paymentNote": "只收現金", "reservationNote": "1/1 必電聯 0933-351068 確認連假有擺攤", "insiderTip": "原歸仁國中圍牆旁遷至大德路，必買豆乳雞翅／雞米花／雞排，剛起鍋在車上趁熱吃最脆！"}, {"id": "v_haian_park", "name": "海安路地下停車場", "category": "parking", "area": "中西區", "openHours": "24 小時開放", "priceRange": "依現場費率", "mapUrl": "https://www.google.com/maps/search/?api=1&query=海安路地下停車場+台南", "lat": 22.9942, "lng": 120.1966, "sourceTier": "official_verified", "recommendBasis": "editor_pick", "queueRisk": "mid", "insiderTip": "下午停妥後全程步行不移車；晚上若選 Dark Mode 再取車開 6 分鐘過去。"}, {"id": "v_onefun", "name": "頑番商行 ONE FUN", "category": "shopping", "area": "中西區", "openHours": "15:00–21:00（週二休）", "closeTime": "21:00", "closedDays": ["二"], "priceRange": "任務預算 NT$500/人", "mapUrl": "https://www.google.com/maps/search/?api=1&query=頑番商行+台南國華街", "lat": 22.9896, "lng": 120.1969, "sourceTier": "third_party", "recommendBasis": "threads_organic", "queueRisk": "low", "insiderTip": "國華街二段 50 號，15:00 準時開門；吉伊卡哇與熱門 IP 吊飾挖寶。"}, {"id": "v_snappp", "name": "SNAPPP × SMILE 韓式拍貼機（海安店）", "category": "experience", "area": "中西區", "openHours": "10:00–22:00", "closeTime": "22:00", "priceRange": "約 NT$150–250/次", "mapUrl": "https://www.google.com/maps/search/?api=1&query=SNAPPP+SMILE+台南建安街", "lat": 22.9909, "lng": 120.1961, "sourceTier": "third_party", "recommendBasis": "threads_organic", "queueRisk": "mid", "insiderTip": "建安街 52 巷 5 號，老宅水母房＋球池四格拍貼。"}, {"id": "v_snorlax", "name": "新光三越新天地（巨型卡比獸＋寶可夢耶誕樹＋橡子共和國）", "category": "event", "area": "中西區", "openHours": "11:00–22:00（特展至 2027/01/03）", "closeTime": "22:00", "priceRange": "戶外免費拍", "mapUrl": "https://www.google.com/maps/search/?api=1&query=新光三越台南新天地+小西門", "lat": 22.9869, "lng": 120.1978, "sourceTier": "third_party", "recommendBasis": "editor_pick", "queueRisk": "mid", "insiderTip": "12米卡比獸＋16米耶誕樹展到 1/3 最後倒數！17:00–21:00 每整點有浪漫雪花秀！"}, {"id": "v_acai", "name": "阿財牛肉湯（西門×保安店）", "category": "dining", "area": "中西區", "openHours": "12:00–22:00（週三休）", "closeTime": "22:00", "closedDays": ["三"], "priceRange": "NT$200–350/人", "mapUrl": "https://www.google.com/maps/search/?api=1&query=阿財牛肉湯+西門保安店", "lat": 22.9906, "lng": 120.1976, "sourceTier": "third_party", "recommendBasis": "local_classic", "queueRisk": "high", "diningStyle": "dine_in", "bestVisitWindow": "17:48 略錯峰避開 18:30 最尖峰", "dietaryTags": ["含牛"], "paymentNote": "現金為主", "insiderTip": "傍晚 15°C 喝熱騰騰溫體牛肉湯比中午更療癒！點溫體牛＋牛肉燥飯＋芥蘭炒牛。"}, {"id": "v_darkmode", "name": "Dark Mode Café", "category": "cafe", "area": "中西區", "openHours": "13:00–22:00（不定休）", "closeTime": "22:00", "priceRange": "低消 NT$150/人", "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dark+Mode+Cafe+台南", "lat": 22.9818, "lng": 120.1984, "sourceTier": "third_party", "recommendBasis": "threads_organic", "queueRisk": "mid", "diningStyle": "cafe", "reservationNote": "不定休！1/1 必查 IG 限動確認 1/2 有營業", "insiderTip": "全黑美學＋黑貓店長歐嚕嚕＋生乳捲；建議先回海安取車開 6 分鐘過去免吹冷風。"}, {"id": "v_moma_spectrum", "name": "臺南國家美術館《臺灣光譜》特展", "category": "exhibition", "area": "中西區", "openHours": "週六 10:00–21:00（售票至 20:30，展至 2027/01/10）", "closeTime": "21:00", "closedDays": ["一"], "priceRange": "一般票 NT$160/人", "mapUrl": "https://www.google.com/maps/search/?api=1&query=臺南國家美術館+忠義路", "lat": 22.9903, "lng": 120.2007, "sourceTier": "official_verified", "recommendBasis": "editor_pick", "queueRisk": "low", "insiderTip": "大阪世博回台特展 2.0，只有週六夜間開到 21:00；離阿財步行僅 8 分鐘超順。"}], "itinerary": {"1d0n": [{"day": 1, "title": "歸仁豆乳雞第一鍋 × IP 尋寶雪花秀 × 阿財熱湯", "dateExample": "2027-01-02", "weekdayExample": "六", "slots": [{"startTime": "09:00", "endTime": "09:05", "title": "雲林虎尾出發", "travelMinutes": 0, "note": "從容出發，檢查油量與車充線"}, {"startTime": "09:48", "endTime": "09:58", "title": "嘉義市接她上車會合", "travelMinutes": 34, "travelMode": "self-drive", "note": "OSRM 34 分／緩衝 +20% 約 41 分"}, {"startTime": "11:20", "endTime": "14:00", "title": "上午場（3 選 1：奇美／三井／新化）", "venueId": "v_chimei", "travelMinutes": 65, "travelMode": "self-drive", "stayMinutes": 150, "note": "吃 6–7 分飽輕食就好，留胃給 14:30 豆乳雞跟晚上阿財！", "planB": {"title": "台南三井 Outlet（離豆乳雞 10 分）或新化老街（12 分）", "venueId": "v_mitsui", "note": "她在上方點 A/B/C 即時同步決定"}}, {"startTime": "14:25", "endTime": "14:55", "title": "歸仁大德路無名豆乳雞（第一鍋！）", "venueId": "v_guiren_chicken", "travelMinutes": 18, "travelMode": "self-drive", "stayMinutes": 25, "mustArriveBefore": "14:40", "note": "14:25 先到卡 14:30 開賣第一鍋絕不撲空，剛起鍋在車上趁熱吃超脆！"}, {"startTime": "15:15", "endTime": "15:23", "title": "停妥海安路地下停車場（全步行開始）", "venueId": "v_haian_park", "travelMinutes": 16, "travelMode": "self-drive", "note": "OSRM 16 分／緩衝 +20% 約 20 分；接下來免移車"}, {"startTime": "15:30", "endTime": "16:05", "title": "國華街「頑番」日系 IP 尋寶", "venueId": "v_onefun", "travelMinutes": 6, "travelMode": "walk", "stayMinutes": 30, "miniQuest": "預算 500 元幫對方挑一隻吉伊卡哇或可愛吊飾，下一站直接帶去拍貼！"}, {"startTime": "16:12", "endTime": "16:42", "title": "SNAPPP × SMILE 韓式拍貼機", "venueId": "v_snappp", "travelMinutes": 5, "travelMode": "walk", "stayMinutes": 25, "miniQuest": "帶著剛互挑好的吊飾進水母房／球池拍四格！"}, {"startTime": "16:50", "endTime": "17:38", "title": "小西門橡子共和國＋巨型卡比獸＆雪花秀", "venueId": "v_snorlax", "travelMinutes": 7, "travelMode": "walk", "stayMinutes": 45, "isSignature": true, "note": "剛好直擊 17:00 寶可夢耶誕樹點燈＋浪漫雪花秀！（展至 1/3 最後倒數）"}, {"startTime": "17:48", "endTime": "18:50", "title": "阿財牛肉湯（西門×保安店）", "venueId": "v_acai", "travelMinutes": 8, "travelMode": "walk", "stayMinutes": 55, "note": "傍晚降溫至 15°C 喝熱呼呼溫體牛最舒服，17:48 略錯峰避開 18:30 尖峰"}, {"startTime": "19:00", "endTime": "20:30", "title": "晚上避寒收尾（3 選 1）", "venueId": "v_moma_spectrum", "travelMinutes": 8, "travelMode": "walk", "stayMinutes": 75, "note": "週六限定開到 21:00；若選 A 或 C，回海安停車場取車出發", "planB": {"title": "Dark Mode Café 撸黑貓（開車 6 分）或韓式汗蒸幕", "venueId": "v_darkmode", "note": "她在上方點 A/B/C 即時同步決定"}}, {"startTime": "20:40", "endTime": "20:48", "title": "海安地下停車場取車北返", "venueId": "v_haian_park", "travelMinutes": 8, "travelMode": "walk"}, {"startTime": "22:05", "endTime": "22:15", "title": "送她平安返抵嘉義市", "travelMinutes": 62, "travelMode": "self-drive", "note": "OSRM 62 分／緩衝 +20% 約 75 分"}, {"startTime": "23:00", "endTime": "23:10", "title": "平安返抵雲林虎尾", "travelMinutes": 34, "travelMode": "self-drive", "note": "OSRM 34 分／緩衝 +20% 約 41 分"}]}]}, "budgetRules": {"diningPerPersonPerDay": 850, "miscPerPersonPerDay": 900, "contingencyLowPct": 10, "contingencyHighPct": 15}, "blacklist": [{"name": "Nijo Coffee 呢喃", "reason": "已永久歇業（舊攻略常誤推）", "alternative": "Dark Mode Café"}], "packingChecklist": [{"id": "pack_jacket", "bag": "隨身保暖", "item": "洋蔥穿搭＋防風外套（傍晚 13–15°C 又起風）", "required": true}, {"id": "pack_cash", "bag": "隨身錢包", "item": "現金約 NT$1,500–2,000（豆乳雞／阿財／拍貼／吊飾）", "required": true}, {"id": "pack_sauna", "bag": "晚上若選 C 備用", "item": "卸妝與簡單保養品（韓式汗蒸幕）", "required": false}, {"id": "pack_drive", "bag": "車上必備", "item": "駕照、行照、車用充電線、飲用水", "required": true}], "highlights": [{"badge": "必吃雙主軸", "title": "豆乳雞＋阿財熱湯", "desc": "14:25 卡歸仁大德路第一鍋，17:48 傍晚微涼喝阿財溫體牛肉湯！"}, {"badge": "即時同步", "title": "上午＆晚上 3 選 1", "desc": "點「我／她」選擇，6 秒內自動同步到對方手機顯示共識！"}, {"badge": "限定倒數", "title": "卡比獸雪花秀＋拍貼", "desc": "頑番 500 元互挑 → 拍貼 → 剛好趕上 17:00 寶可夢整點雪花秀。"}], "dietaryOptions": ["不吃牛", "不吃生食", "甲殼/海鮮過敏", "不吃辣", "素食"], "bookingTimeline": [{"id": "bk_chimei_opt", "priority": "P0", "title": "若上午選 A 奇美《埃及之王：法老》，線上購票＋Inline 預約快速入場", "openAt": "2026-12-28T14:30", "actionUrl": "https://www.chimeimuseum.org/", "note": "假日有人流管制，先預約可省排隊時間"}, {"id": "bk_guiren_check", "priority": "P1", "title": "電聯 0933-351068 確認歸仁大德路豆乳雞 1/2 擺攤＋查 Dark Mode IG", "openAt": "2027-01-01T14:30", "note": "順便確認阿財西門保安店粉專無臨時店休"}], "abChoices": [{"id": "morning_plan", "title": "上午場 3 選 1（11:20–14:00，都在歸仁豆乳雞旁 10–18 分）", "day": 1, "optionA": {"label": "A｜奇美博物館＋仁德早午餐", "note": "大英法老特展（需線上預約）或免費歐風園區，開 18 分到豆乳雞", "venueId": "v_chimei"}, "optionB": {"label": "B｜台南三井 Outlet", "note": "室內吹暖氣逛日系品牌＋輕食，開 10 分到豆乳雞最輕鬆", "venueId": "v_mitsui"}, "optionC": {"label": "C｜新化老街＋日式宿舍群", "note": "嘉義出發 50 分最省車程，開 12 分到豆乳雞", "venueId": "v_xinhua"}}, {"id": "evening_ending", "title": "晚上避寒收尾 3 選 1（19:00–20:30）", "day": 1, "optionA": {"label": "A｜Dark Mode Café 撸黑貓", "note": "生乳捲＋熱飲，回海安取車開 6 分免吹風（1/1 查 IG）", "venueId": "v_darkmode"}, "optionB": {"label": "B｜南國美《臺灣光譜》特展", "note": "週六限定開到 21:00（大阪世博回台展，步行超近）", "venueId": "v_moma_spectrum"}, "optionC": {"label": "C｜韓式汗蒸幕蒸暖再回家", "note": "記得帶卸妝＋簡單保養品～"}}], "_config": {"slug": "2027-tainan-date", "mode": "self-drive", "modeLabel": "慢活自駕", "theme": "warm-sand", "timezone": "Asia/Taipei", "currency": "TWD", "party": {"type": "couple", "coupleNames": ["我", "她"]}, "sync": {"gas_endpoint": "https://script.google.com/macros/s/AKfycbxbRybRTV-CIWjUmzzKdItq3iZ3lJe8YeQYEAVH4HhqocDA-mpplr6eztToocuz3qzO/exec", "room": "tainandate2027"}, "github": {"owner": "yuanpaocho-arch", "repo": "2027-tainan-date-trip", "site_url": "https://yuanpaocho-arch.github.io/2027-tainan-date-trip/", "deploy_mode": "standalone-repo"}, "hasBookingIcs": true, "hasBattleKit": true, "hasRoutePoster": true}, "_budgetMatrix": [{"partySize": 2, "durationId": "1d0n", "durationLabel": "1/2 一日約會", "transportId": "car_own", "transportLabel": "雙人自駕", "stayId": "", "stayName": "無住宿", "nights": 0, "carDays": 1, "transportTotal": 1280, "stayTotal": 0, "diningTotal": 1700, "miscTotal": 1800, "subtotal": 4780, "perPerson": 2390, "lowTotal": 5258, "highTotal": 5497, "lowPerPerson": 2629, "highPerPerson": 2748}]}
+{"schemaVersion": "1.0.0", "meta": {"projectName": "2027-台南豆乳雞×阿財牛肉湯約會", "subtitle": "1/2 (六) 南紡逛街輕食 → 14:25 歸仁大德路豆乳雞 → 青山茶行 → 頑番拍貼＆17:00 雪花秀 → 晚上 3 選 1 → 19:30 壓軸阿財牛肉湯", "verifiedAt": "2026-12-28T12:30:00+08:00", "originRoute": "雲林虎尾 → 嘉義市接她 → 南紡購物中心 → 歸仁大德路 → 海安路地下停車場", "hardRules": ["南紡午餐吃 6–7 分飽輕食就好，留胃給 14:30 剛起鍋的歸仁豆乳雞與 19:30 壓軸阿財牛肉湯", "歸仁大德路無名豆乳雞 14:20 先到卡第一鍋（1/1 打 0933-351068 確認連假有擺攤）", "15:15 停妥海安路地下停車場後全步行不移車（滿場改停南美館二館地下停車場，絕不排新光三越百貨停車場）", "晚上若選 Dark Mode Café，先回海安取車開 6 分鐘過去免吹冷風（1/1 查 IG 確認無不定休）"], "modeNotes": "雙人即時同步挑選版：切換上方「我／她」只需幫我挑「晚上避寒收尾 3 選 1」，點選後約 6 秒自動同步到對方手機！", "tripVibe": {"keywords": ["南紡逛街", "歸仁豆乳雞", "壓軸阿財牛肉湯"], "wakeStyle": "balanced", "maxQueueMinutes": 20, "budgetTilt": "吃好喝滿＋互動小任務＋零繞路不移車", "luggageGapNote": "一日自駕免換宿；剛買的南紡戰利品、吉伊卡哇吊飾與防風外套放海安停車場車廂最輕鬆", "weatherFeelNote": "白天 21–22°C 晴暖舒服，17:00 後降至 13–15°C 又起風，洋蔥穿搭＋防風外套（想改汗蒸幕記得帶卸妝＋簡單保養品）", "partnerInterests": ["南紡購物中心", "歸仁豆乳雞", "阿財牛肉湯", "日系可愛IP", "韓式拍貼機", "撸黑貓", "藝術特展", "韓式汗蒸幕"], "lineInviteText": "1/2（六）台南約會最終版更新好啦！✨\n上午照妳想的去「南紡購物中心」逛 A1/A2 館吹冷暖氣吃輕食，14:20 順路卡「歸仁大德路豆乳雞」第一鍋，停好海安停車場後去買青山茶行解膩、頑番互挑吊飾、拍貼＋17:00 卡比獸雪花秀，最後 19:30 壓軸喝熱騰騰阿財牛肉湯！\n\n網頁還有升級成完整互動路線地圖（可點「市區步行圈放大」），妳切到「她」只要幫我選「晚上避寒收尾 3 選 1」就好：\nhttps://yuanpaocho-arch.github.io/2027-tainan-date-trip/\n\n（傍晚會降到 13–15°C 又起風，記得帶防風外套；若選汗蒸幕記得帶卸妝跟簡單保養品喔～）"}, "sources": [{"label": "Open-Meteo 台南中西區即時預報（2027/01/02）", "url": "https://api.open-meteo.com/v1/forecast?latitude=22.9935&longitude=120.1970", "tier": "official_verified", "verifiedAt": "2026-12-28T10:01:00+08:00"}, {"label": "南紡購物中心官方營業與停車資訊", "url": "https://www.tsrd.com.tw/", "tier": "official_verified", "verifiedAt": "2026-12-28T12:15:00+08:00"}, {"label": "臺南國家美術館《臺灣光譜》特展（至 2027/01/10）", "url": "https://www.momatainan.gov.tw/", "tier": "official_verified", "verifiedAt": "2026-12-28T10:10:00+08:00"}, {"label": "歸仁大德路無名豆乳雞（0933-351068）營業資訊", "url": "https://foodintainan.com.tw/", "tier": "third_party", "verifiedAt": "2026-12-28T10:24:00+08:00"}, {"label": "青山茶行營業資訊（民生路二段 117 號）", "url": "https://www.google.com/maps/search/?api=1&query=青山茶行+台南民生路", "tier": "third_party", "verifiedAt": "2026-12-28T12:15:00+08:00"}, {"label": "2026 寶可夢耶誕樂園（至 2027/01/03）", "url": "https://udn.com/", "tier": "third_party", "verifiedAt": "2026-12-28T10:10:00+08:00"}]}, "partySizes": [{"size": 2, "label": "2 人約會（單車自駕）", "defaultTransportId": "car_own", "note": "虎尾→嘉義接她→南紡→歸仁→中西區"}], "durations": [{"id": "1d0n", "label": "1/2 一日約會", "nights": 0, "calendarDays": 1, "summary": "09:00 虎尾出發、南紡→歸仁豆乳雞→中西區全步行→19:30 壓軸阿財牛肉湯。"}], "windows": [{"id": "win_0102", "label": "1/2（六）出發已敲定", "startDate": "2027-01-02", "endDate": "2027-01-02", "startWeekday": "六", "endWeekday": "六", "tag": "★已敲定", "note": "南國美週六開到 21:00＋小西門寶可夢 17:00–21:00 整點雪花秀", "specialInfo": "預報 13.6–21.8°C｜降雨 6%｜陣風 38.2 km/h"}], "transports": [{"id": "car_own", "name": "自用汽車（虎尾⇄嘉義⇄南紡⇄歸仁⇄中西區來回約 230 km）", "shortLabel": "雙人自駕", "mode": "self-drive", "fitSizes": [2], "perPersonCost": 0, "perCarDailyRate": 0, "carDaysByDuration": {"1d0n": 1}, "fixedGroupCost": 0, "fuelByCarDays": {"1": 720}, "parkingPerCarPerDay": 420, "extraFixedCost": 240, "mainlandCars": 1, "note": "油資估 NT$720、南紡＋海安停車場估 NT$420（南紡消費滿額可折抵）、eTag 估 NT$240。", "sourceTier": "estimate"}], "stays": [], "venues": [{"id": "v_huwei", "name": "雲林虎尾（出發點）", "category": "transit", "area": "虎尾鎮", "openHours": "24 小時", "mapUrl": "https://www.google.com/maps/search/?api=1&query=雲林縣虎尾鎮", "lat": 23.7082, "lng": 120.4313, "sourceTier": "official_verified"}, {"id": "v_chiayi", "name": "嘉義市（接送會合點）", "category": "transit", "area": "嘉義市", "openHours": "24 小時", "mapUrl": "https://www.google.com/maps/search/?api=1&query=嘉義市", "lat": 23.48, "lng": 120.4491, "sourceTier": "official_verified"}, {"id": "v_tsmall", "name": "南紡購物中心（A1/A2 館）", "category": "shopping", "area": "東區", "openHours": "11:00–22:00", "closeTime": "22:00", "priceRange": "免費逛（假日停車 NT$50/hr，滿 500 折 0.5h、滿 1,000 折 1h）", "mapUrl": "https://www.google.com/maps/search/?api=1&query=南紡購物中心", "lat": 22.9906, "lng": 120.2333, "sourceTier": "official_verified", "recommendBasis": "editor_pick", "queueRisk": "low", "insiderTip": "B1 連通道有創意市集至 2027/01 月中；午餐吃 6–7 分飽輕食留胃給 14:30 歸仁豆乳雞！"}, {"id": "v_guiren_chicken", "name": "歸仁大德路無名豆乳雞", "category": "dining", "area": "歸仁區", "openHours": "14:30–17:00（限量賣完提早收，週一休）", "closeTime": "17:00", "closedDays": ["一"], "priceRange": "銅板價約 NT$100–200", "mapUrl": "https://www.google.com/maps/search/?api=1&query=歸仁大德路+無名豆乳雞", "lat": 22.9718, "lng": 120.2932, "sourceTier": "third_party", "recommendBasis": "threads_organic", "queueRisk": "high", "diningStyle": "takeout", "bestVisitWindow": "14:20 開賣前卡第一鍋", "paymentNote": "只收現金", "reservationNote": "1/1 必電聯 0933-351068 確認連假有擺攤", "insiderTip": "原歸仁國中圍牆旁遷至大德路，必買豆乳雞翅／雞米花／雞排，剛起鍋在車上趁熱吃最脆！"}, {"id": "v_haian_park", "name": "海安路地下停車場", "category": "parking", "area": "中西區", "openHours": "24 小時開放", "priceRange": "依現場費率", "mapUrl": "https://www.google.com/maps/search/?api=1&query=海安路地下停車場+台南", "lat": 22.9942, "lng": 120.1966, "sourceTier": "official_verified", "recommendBasis": "editor_pick", "queueRisk": "mid", "insiderTip": "近千車格主力！滿場備案停「南美館二館地下停車場」，絕不排新光三越百貨停車場。下午停妥全程步行不移車。"}, {"id": "v_nam_park", "name": "南美館二館地下停車場（滿場備案）", "category": "parking", "area": "中西區", "openHours": "24 小時開放", "priceRange": "依現場費率", "mapUrl": "https://www.google.com/maps/search/?api=1&query=臺南市美術館二館地下停車場", "lat": 22.9903, "lng": 120.2007, "sourceTier": "official_verified", "recommendBasis": "editor_pick", "queueRisk": "low", "insiderTip": "僅於海安路地下停車場滿場時改停，絕不排百貨專屬停車場。"}, {"id": "v_qingshan", "name": "青山茶行", "category": "dining", "area": "中西區", "openHours": "12:00–18:00（週一休）", "closeTime": "18:00", "closedDays": ["一"], "priceRange": "約 NT$50–90", "mapUrl": "https://www.google.com/maps/search/?api=1&query=青山茶行+台南民生路", "lat": 22.9956, "lng": 120.1971, "sourceTier": "third_party", "recommendBasis": "local_classic", "queueRisk": "low", "diningStyle": "takeout", "insiderTip": "民生路二段 117 號，海安停車場上來走 4 分鐘即達，點招牌琥珀冰磚奶／鮮奶茶剛好幫豆乳雞解膩！"}, {"id": "v_onefun", "name": "頑番商行 ONE FUN", "category": "shopping", "area": "中西區", "openHours": "15:00–21:00（週二休）", "closeTime": "21:00", "closedDays": ["二"], "priceRange": "任務預算 NT$500/人", "mapUrl": "https://www.google.com/maps/search/?api=1&query=頑番商行+台南國華街", "lat": 22.9896, "lng": 120.1969, "sourceTier": "third_party", "recommendBasis": "threads_organic", "queueRisk": "low", "insiderTip": "國華街二段 50 號，15:00 準時開門；吉伊卡哇與熱門 IP 吊飾挖寶。"}, {"id": "v_snappp", "name": "SNAPPP × SMILE 韓式拍貼機（海安店）", "category": "experience", "area": "中西區", "openHours": "10:00–22:00", "closeTime": "22:00", "priceRange": "約 NT$150–250/次", "mapUrl": "https://www.google.com/maps/search/?api=1&query=SNAPPP+SMILE+台南建安街", "lat": 22.9909, "lng": 120.1961, "sourceTier": "third_party", "recommendBasis": "threads_organic", "queueRisk": "mid", "insiderTip": "建安街 52 巷 5 號，老宅水母房＋球池四格拍貼。"}, {"id": "v_snorlax", "name": "新光三越新天地（巨型卡比獸＋寶可夢耶誕樹＋橡子共和國）", "category": "event", "area": "中西區", "openHours": "11:00–22:00（特展至 2027/01/03）", "closeTime": "22:00", "priceRange": "戶外免費拍", "mapUrl": "https://www.google.com/maps/search/?api=1&query=新光三越台南新天地+小西門", "lat": 22.9869, "lng": 120.1978, "sourceTier": "third_party", "recommendBasis": "editor_pick", "queueRisk": "mid", "insiderTip": "12米卡比獸＋16米耶誕樹展到 1/3 最後倒數！17:00–21:00 每整點有浪漫雪花秀！"}, {"id": "v_moma_spectrum", "name": "臺南國家美術館《臺灣光譜》特展", "category": "exhibition", "area": "中西區", "openHours": "週六 10:00–21:00（售票至 20:30，展至 2027/01/10）", "closeTime": "21:00", "closedDays": ["一"], "priceRange": "一般票 NT$160/人", "mapUrl": "https://www.google.com/maps/search/?api=1&query=臺南國家美術館+忠義路", "lat": 22.9903, "lng": 120.2007, "sourceTier": "official_verified", "recommendBasis": "editor_pick", "queueRisk": "low", "insiderTip": "大阪世博回台特展 2.0，只有週六夜間開到 21:00；離阿財步行僅 8 分鐘超順。"}, {"id": "v_darkmode", "name": "Dark Mode Café", "category": "cafe", "area": "中西區", "openHours": "13:00–22:00（不定休）", "closeTime": "22:00", "priceRange": "低消 NT$150/人", "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dark+Mode+Cafe+台南", "lat": 22.9818, "lng": 120.1984, "sourceTier": "third_party", "recommendBasis": "threads_organic", "queueRisk": "mid", "diningStyle": "cafe", "reservationNote": "不定休！1/1 必查 IG 限動確認 1/2 有營業", "insiderTip": "全黑美學＋黑貓店長歐嚕嚕＋生乳捲；建議先回海安取車開 6 分鐘過去免吹冷風。"}, {"id": "v_acai", "name": "阿財牛肉湯（西門×保安店）", "category": "dining", "area": "中西區", "openHours": "12:00–22:00（週三休）", "closeTime": "22:00", "closedDays": ["三"], "priceRange": "NT$200–350/人", "mapUrl": "https://www.google.com/maps/search/?api=1&query=阿財牛肉湯+西門保安店", "lat": 22.9906, "lng": 120.1976, "sourceTier": "third_party", "recommendBasis": "local_classic", "queueRisk": "high", "diningStyle": "dine_in", "bestVisitWindow": "19:30 壓軸略錯峰，避開 18:00–19:00 晚餐最尖峰", "dietaryTags": ["含牛"], "paymentNote": "現金為主", "insiderTip": "晚上 14°C 壓軸喝熱騰騰溫體牛肉湯最療癒！點溫體牛＋牛肉燥飯＋芥蘭炒牛。"}], "itinerary": {"1d0n": [{"day": 1, "title": "南紡逛街 × 歸仁豆乳雞第一鍋 × 雪花秀 × 壓軸阿財熱湯", "dateExample": "2027-01-02", "weekdayExample": "六", "slots": [{"startTime": "09:00", "endTime": "09:05", "title": "雲林虎尾出發", "venueId": "v_huwei", "travelMinutes": 0, "note": "從容出發，檢查油量與車充線"}, {"startTime": "09:48", "endTime": "09:58", "title": "嘉義市接她上車會合", "venueId": "v_chiayi", "travelMinutes": 34, "travelMode": "self-drive", "note": "OSRM 34 分／緩衝 +20% 約 41 分"}, {"startTime": "11:10", "endTime": "14:00", "title": "南紡購物中心（A1/A2 館逛街＋輕食午餐）", "venueId": "v_tsmall", "travelMinutes": 56, "travelMode": "self-drive", "stayMinutes": 170, "note": "OSRM 56 分／緩衝 +20% 約 68 分；B1 創意市集＋吃 6–7 分飽輕食留胃給豆乳雞！"}, {"startTime": "14:20", "endTime": "14:55", "title": "歸仁大德路無名豆乳雞（第一鍋！）", "venueId": "v_guiren_chicken", "travelMinutes": 12, "travelMode": "self-drive", "stayMinutes": 30, "mustArriveBefore": "14:35", "note": "14:20 先到卡 14:30 開賣第一鍋絕不撲空，剛起鍋在車上趁熱吃超脆！"}, {"startTime": "15:15", "endTime": "15:23", "title": "停妥海安路地下停車場（全步行開始）", "venueId": "v_haian_park", "travelMinutes": 16, "travelMode": "self-drive", "note": "OSRM 16 分／緩衝 +20% 約 20 分；接下來全步行免移車", "planB": {"title": "南美館二館地下停車場", "venueId": "v_nam_park", "note": "海安滿場時直接轉停，不排新光百貨停車場"}}, {"startTime": "15:28", "endTime": "15:42", "title": "青山茶行（老茶行鮮奶茶解膩）", "venueId": "v_qingshan", "travelMinutes": 4, "travelMode": "walk", "stayMinutes": 14, "note": "剛吃完豆乳雞，順路喝杯琥珀冰磚奶／鮮奶茶超解膩"}, {"startTime": "15:50", "endTime": "16:20", "title": "國華街「頑番」日系 IP 尋寶", "venueId": "v_onefun", "travelMinutes": 8, "travelMode": "walk", "stayMinutes": 30, "miniQuest": "預算 500 元幫對方挑一隻吉伊卡哇或可愛吊飾，下一站直接帶去拍貼！"}, {"startTime": "16:25", "endTime": "16:50", "title": "SNAPPP × SMILE 韓式拍貼機", "venueId": "v_snappp", "travelMinutes": 5, "travelMode": "walk", "stayMinutes": 25, "miniQuest": "帶著剛互挑好的吊飾進水母房／球池拍四格！"}, {"startTime": "16:58", "endTime": "17:38", "title": "小西門橡子共和國＋巨型卡比獸＆17:00 雪花秀", "venueId": "v_snorlax", "travelMinutes": 7, "travelMode": "walk", "stayMinutes": 40, "isSignature": true, "note": "剛好直擊 17:00 寶可夢耶誕樹點燈＋浪漫雪花秀！（展至 1/3 最後倒數）"}, {"startTime": "17:48", "endTime": "19:15", "title": "晚上避寒收尾（3 選 1）", "venueId": "v_moma_spectrum", "travelMinutes": 8, "travelMode": "walk", "stayMinutes": 75, "note": "週六限定開到 21:00；若選 B 或 C，先回海安停車場取車出發", "planB": {"title": "Dark Mode Café 撸黑貓（開車 6 分）或韓式汗蒸幕", "venueId": "v_darkmode", "note": "上方切到「她」點選即時同步"}}, {"startTime": "19:30", "endTime": "20:25", "title": "壓軸：阿財牛肉湯（西門×保安店）", "venueId": "v_acai", "travelMinutes": 8, "travelMode": "walk", "stayMinutes": 50, "isSignature": true, "note": "19:30 略錯峰壓軸喝熱騰騰溫體牛暖胃，完美收尾！"}, {"startTime": "20:35", "endTime": "20:43", "title": "海安路地下停車場取車北返", "venueId": "v_haian_park", "travelMinutes": 8, "travelMode": "walk"}, {"startTime": "22:00", "endTime": "22:10", "title": "送她平安返抵嘉義市", "venueId": "v_chiayi", "travelMinutes": 62, "travelMode": "self-drive", "note": "OSRM 62 分／緩衝 +20% 約 75 分"}, {"startTime": "22:55", "endTime": "23:05", "title": "平安返抵雲林虎尾", "venueId": "v_huwei", "travelMinutes": 34, "travelMode": "self-drive", "note": "OSRM 34 分／緩衝 +20% 約 41 分"}]}]}, "budgetRules": {"diningPerPersonPerDay": 850, "miscPerPersonPerDay": 900, "contingencyLowPct": 10, "contingencyHighPct": 15}, "blacklist": [{"name": "Nijo Coffee 呢喃", "reason": "已永久歇業（舊攻略常誤推）", "alternative": "Dark Mode Café"}], "packingChecklist": [{"id": "pack_jacket", "bag": "隨身保暖", "item": "洋蔥穿搭＋防風外套（傍晚 13–15°C 又起風）", "required": true}, {"id": "pack_cash", "bag": "隨身錢包", "item": "現金約 NT$1,500–2,000（豆乳雞／阿財／拍貼／吊飾）", "required": true}, {"id": "pack_sauna", "bag": "晚上若選 C 備用", "item": "卸妝與簡單保養品（韓式汗蒸幕）", "required": false}, {"id": "pack_drive", "bag": "車上必備", "item": "駕照、行照、車用充電線、飲用水", "required": true}], "highlights": [{"badge": "敲定動線", "title": "南紡逛街 → 豆乳雞", "desc": "11:10 南紡吹冷暖氣吃輕食，14:20 順路卡歸仁大德路第一鍋！"}, {"badge": "限定倒數", "title": "拍貼＋卡比獸雪花秀", "desc": "青山茶行解膩 → 頑番 500 元互挑 → 拍貼 → 17:00 整點雪花秀。"}, {"badge": "完美收尾", "title": "晚上 3 選 1＋壓軸阿財", "desc": "避寒選南國美／撸黑貓／汗蒸幕，19:30 壓軸喝溫體牛肉湯暖胃！"}], "dietaryOptions": ["不吃牛", "不吃生食", "甲殼/海鮮過敏", "不吃辣", "素食"], "bookingTimeline": [{"id": "bk_guiren_check", "priority": "P0", "title": "電聯 0933-351068 確認歸仁大德路豆乳雞 1/2 擺攤＋查 Dark Mode IG", "openAt": "2027-01-01T14:30", "note": "順便確認阿財西門保安店粉專無臨時店休"}], "abChoices": [{"id": "evening_ending", "title": "晚上避寒收尾 3 選 1（17:48–19:15，接著 19:30 壓軸喝阿財）", "day": 1, "optionA": {"label": "A｜南國美《臺灣光譜》特展", "note": "週六限定開到 21:00（大阪世博回台展，離阿財步行 8 分）", "venueId": "v_moma_spectrum"}, "optionB": {"label": "B｜Dark Mode Café 撸黑貓", "note": "生乳捲＋熱飲，回海安取車開 6 分免吹風（1/1 查 IG）", "venueId": "v_darkmode"}, "optionC": {"label": "C｜韓式汗蒸幕蒸暖再喝湯", "note": "記得帶卸妝＋簡單保養品～"}}], "_config": {"slug": "2027-tainan-date", "mode": "self-drive", "modeLabel": "慢活自駕", "theme": "warm-sand", "timezone": "Asia/Taipei", "currency": "TWD", "party": {"type": "couple", "coupleNames": ["我", "她"]}, "sync": {"gas_endpoint": "https://script.google.com/macros/s/AKfycbxbRybRTV-CIWjUmzzKdItq3iZ3lJe8YeQYEAVH4HhqocDA-mpplr6eztToocuz3qzO/exec", "room": "tainandate2027"}, "github": {"owner": "yuanpaocho-arch", "repo": "2027-tainan-date-trip", "site_url": "https://yuanpaocho-arch.github.io/2027-tainan-date-trip/", "deploy_mode": "standalone-repo"}, "hasBookingIcs": true, "hasBattleKit": true, "hasRoutePoster": true, "hasRoutePosterPng": true}, "_budgetMatrix": [{"partySize": 2, "durationId": "1d0n", "durationLabel": "1/2 一日約會", "transportId": "car_own", "transportLabel": "雙人自駕", "stayId": "", "stayName": "無住宿", "nights": 0, "carDays": 1, "transportTotal": 1380, "stayTotal": 0, "diningTotal": 1700, "miscTotal": 1800, "subtotal": 4880, "perPerson": 2440, "lowTotal": 5368, "highTotal": 5612, "lowPerPerson": 2684, "highPerPerson": 2806}], "_routePolylines": {"1d0n": [{"day": 1, "fromVenueId": "v_huwei", "toVenueId": "v_chiayi", "mode": "self-drive", "km": 35.33, "min": 34, "coords": [[23.70817, 120.43132], [23.70796, 120.43114], [23.7079, 120.43109], [23.70744, 120.43077], [23.70689, 120.43037], [23.70593, 120.42969], [23.70584, 120.42962], [23.70513, 120.42911], [23.70436, 120.42856], [23.70372, 120.4281], [23.70304, 120.4276], [23.70255, 120.42726], [23.7019, 120.4268], [23.70125, 120.42633], [23.7003, 120.42565], [23.70001, 120.42543], [23.69873, 120.42451], [23.69837, 120.42427], [23.6979, 120.42391], [23.69694, 120.42317], [23.69636, 120.42251], [23.69522, 120.42123], [23.69418, 120.42004], [23.69385, 120.41966], [23.69213, 120.41766], [23.69021, 120.41551], [23.68976, 120.41504], [23.6896, 120.41513], [23.6892, 120.41556], [23.68828, 120.41768], [23.6869, 120.42076], [23.68609, 120.42268], [23.68543, 120.42463], [23.68487, 120.42676], [23.68448, 120.42881], [23.68396, 120.43241], [23.68363, 120.43445], [23.68327, 120.4362], [23.68295, 120.43741], [23.68228, 120.43942], [23.68119, 120.44187], [23.6806, 120.44297], [23.67967, 120.44445], [23.67801, 120.44664], [23.67682, 120.44803], [23.67468, 120.45024], [23.67183, 120.45277], [23.67094, 120.45327], [23.66961, 120.45389], [23.66838, 120.45421], [23.66677, 120.45427], [23.66478, 120.45389], [23.66383, 120.45358], [23.66154, 120.45245], [23.65756, 120.45041], [23.65526, 120.44926], [23.6534, 120.44841], [23.64685, 120.44549], [23.64325, 120.44415], [23.63452, 120.44154], [23.62586, 120.4395], [23.61955, 120.43833], [23.61607, 120.43768], [23.61227, 120.43707], [23.60986, 120.43669], [23.60439, 120.43575], [23.60355, 120.43561], [23.59588, 120.43401], [23.59211, 120.43293], [23.58982, 120.4322], [23.5868, 120.43101], [23.58482, 120.43013], [23.57841, 120.4269], [23.57243, 120.42363], [23.57105, 120.42291], [23.56776, 120.42124], [23.56049, 120.41834], [23.55786, 120.41733], [23.55536, 120.41636], [23.5499, 120.41419], [23.53682, 120.40926], [23.53015, 120.40673], [23.52834, 120.40607], [23.52595, 120.40522], [23.5237, 120.4047], [23.51902, 120.40412], [23.51769, 120.40403], [23.51288, 120.40329], [23.50974, 120.40238], [23.50566, 120.4005], [23.50338, 120.39899], [23.50082, 120.39696], [23.49982, 120.39595], [23.49789, 120.39399], [23.49551, 120.3918], [23.49481, 120.39117], [23.49417, 120.39047], [23.49397, 120.39011], [23.49398, 120.38975], [23.49434, 120.38936], [23.49475, 120.38938], [23.49498, 120.38961], [23.49511, 120.38995], [23.49509, 120.3906], [23.49344, 120.39443], [23.49295, 120.39535], [23.49266, 120.39594], [23.49214, 120.39712], [23.4919, 120.39785], [23.49004, 120.40403], [23.48987, 120.40461], [23.48805, 120.4107], [23.48727, 120.41327], [23.48643, 120.41604], [23.48567, 120.41848], [23.48517, 120.42002], [23.48444, 120.42236], [23.48431, 120.42272], [23.48416, 120.42295], [23.48371, 120.42373], [23.48209, 120.4265], [23.4819, 120.42683], [23.48089, 120.42859], [23.48072, 120.42887], [23.48028, 120.42961], [23.48012, 120.42987], [23.47947, 120.43105], [23.47829, 120.43306], [23.47819, 120.43323], [23.4776, 120.43421], [23.47724, 120.43434], [23.47712, 120.43434], [23.47594, 120.43448], [23.47557, 120.4346], [23.47539, 120.43484], [23.47511, 120.43521], [23.47488, 120.43575], [23.47482, 120.43613], [23.47484, 120.4366], [23.47491, 120.43762], [23.47498, 120.43879], [23.475, 120.43925], [23.47509, 120.43938], [23.47605, 120.43987], [23.47632, 120.44], [23.47661, 120.44013], [23.47691, 120.44028], [23.47713, 120.44038], [23.4773, 120.44048], [23.47751, 120.44068], [23.47759, 120.44076], [23.47843, 120.44152], [23.47918, 120.44222], [23.47927, 120.44249], [23.47929, 120.443], [23.47938, 120.44412], [23.47963, 120.4462], [23.47975, 120.44777], [23.47978, 120.44847], [23.47987, 120.44912]]}, {"day": 1, "fromVenueId": "v_chiayi", "toVenueId": "v_tsmall", "mode": "self-drive", "km": 67.58, "min": 56, "coords": [[23.47987, 120.44912], [23.47975, 120.44777], [23.47947, 120.4451], [23.47929, 120.44292], [23.47925, 120.44212], [23.47845, 120.44135], [23.47763, 120.44062], [23.47743, 120.44041], [23.47695, 120.44015], [23.4766, 120.43999], [23.4761, 120.43976], [23.47505, 120.4388], [23.4749, 120.43656], [23.47493, 120.4358], [23.47514, 120.43528], [23.47573, 120.43462], [23.4753, 120.43422], [23.47463, 120.43359], [23.47324, 120.43232], [23.47111, 120.43049], [23.4687, 120.42843], [23.46649, 120.4265], [23.4659, 120.42599], [23.46465, 120.42493], [23.46254, 120.42313], [23.46055, 120.42141], [23.45646, 120.41791], [23.45427, 120.41597], [23.45215, 120.41415], [23.44937, 120.41178], [23.44344, 120.40672], [23.43865, 120.4025], [23.43645, 120.40059], [23.43373, 120.39832], [23.43309, 120.39785], [23.43417, 120.39545], [23.43565, 120.39215], [23.43881, 120.385], [23.44038, 120.38132], [23.44145, 120.37866], [23.44198, 120.37678], [23.44333, 120.37175], [23.4444, 120.36769], [23.44464, 120.3666], [23.44345, 120.36586], [23.43591, 120.36122], [23.4306, 120.3586], [23.42372, 120.3563], [23.41957, 120.35541], [23.41569, 120.35487], [23.40945, 120.35465], [23.40013, 120.35512], [23.39637, 120.3553], [23.39325, 120.3554], [23.38499, 120.35473], [23.37863, 120.35304], [23.37331, 120.35076], [23.37103, 120.34953], [23.3663, 120.34635], [23.36293, 120.34348], [23.36121, 120.3418], [23.35953, 120.33992], [23.35542, 120.3345], [23.35108, 120.32772], [23.3486, 120.32374], [23.34466, 120.31784], [23.34133, 120.31363], [23.33822, 120.31033], [23.33571, 120.308], [23.33217, 120.30521], [23.32982, 120.30356], [23.32638, 120.30149], [23.32194, 120.29917], [23.31822, 120.29727], [23.3147, 120.29539], [23.31257, 120.29419], [23.3089, 120.29183], [23.30619, 120.28996], [23.30414, 120.28842], [23.30189, 120.28669], [23.29768, 120.28386], [23.29292, 120.28142], [23.28534, 120.27724], [23.27496, 120.26754], [23.27049, 120.26438], [23.26508, 120.26162], [23.25532, 120.25696], [23.24951, 120.25389], [23.23971, 120.24858], [23.23605, 120.24656], [23.23243, 120.24458], [23.22653, 120.24169], [23.22262, 120.24016], [23.21868, 120.23889], [23.21392, 120.23775], [23.2096, 120.23701], [23.20383, 120.23652], [23.19488, 120.23634], [23.18833, 120.23613], [23.18454, 120.2358], [23.18015, 120.23522], [23.17341, 120.23388], [23.16823, 120.23252], [23.16508, 120.23173], [23.16169, 120.23108], [23.15955, 120.23081], [23.15767, 120.23065], [23.1547, 120.23059], [23.15142, 120.23074], [23.14851, 120.23113], [23.14482, 120.23191], [23.14045, 120.23329], [23.13815, 120.23421], [23.13398, 120.23612], [23.12569, 120.24003], [23.12211, 120.24163], [23.11908, 120.2429], [23.11745, 120.24356], [23.11366, 120.24498], [23.10879, 120.24656], [23.10397, 120.24789], [23.10029, 120.2487], [23.0952, 120.24972], [23.089, 120.25086], [23.08022, 120.25206], [23.07602, 120.25252], [23.07148, 120.25282], [23.06779, 120.25308], [23.06491, 120.25317], [23.06167, 120.25324], [23.05681, 120.25324], [23.05168, 120.25298], [23.04832, 120.25257], [23.04671, 120.25232], [23.04375, 120.25175], [23.04105, 120.25123], [23.03897, 120.25081], [23.03728, 120.25045], [23.03343, 120.24975], [23.02862, 120.24925], [23.02502, 120.24939], [23.02236, 120.2499], [23.01862, 120.25062], [23.01619, 120.25046], [23.00893, 120.24848], [23.00579, 120.24808], [23.00112, 120.24787], [22.99955, 120.24788], [22.99865, 120.24637], [22.99865, 120.24421], [22.99856, 120.24016], [22.99852, 120.23862], [22.99849, 120.23729], [22.99848, 120.23641], [22.99848, 120.23469], [22.99779, 120.23459], [22.99572, 120.23435], [22.99379, 120.2341], [22.99258, 120.23398], [22.99059, 120.23365]]}, {"day": 1, "fromVenueId": "v_tsmall", "toVenueId": "v_guiren_chicken", "mode": "self-drive", "km": 8.5, "min": 12, "coords": [[22.99059, 120.23365], [22.99059, 120.23365], [22.99054, 120.23367], [22.99049, 120.23375], [22.99015, 120.23372], [22.99004, 120.23371], [22.98996, 120.2337], [22.98993, 120.2337], [22.98987, 120.23369], [22.98962, 120.23366], [22.98952, 120.23365], [22.98896, 120.23359], [22.98887, 120.23358], [22.98849, 120.23354], [22.98811, 120.2335], [22.98803, 120.23349], [22.98749, 120.23341], [22.9867, 120.23333], [22.98628, 120.23328], [22.98592, 120.2332], [22.98568, 120.23312], [22.98537, 120.23298], [22.98513, 120.23283], [22.98447, 120.23227], [22.98349, 120.23141], [22.98299, 120.23098], [22.98268, 120.23071], [22.98264, 120.23068], [22.9826, 120.23064], [22.98227, 120.23036], [22.98225, 120.23033], [22.98157, 120.22975], [22.98128, 120.2295], [22.98119, 120.22942], [22.98112, 120.22936], [22.98106, 120.22943], [22.98097, 120.22954], [22.98085, 120.2297], [22.98084, 120.22972], [22.98057, 120.23007], [22.98038, 120.23034], [22.98026, 120.2305], [22.98018, 120.23061], [22.9801, 120.23073], [22.97959, 120.23141], [22.97921, 120.23192], [22.97812, 120.23338], [22.9774, 120.23438], [22.97728, 120.23454], [22.97634, 120.23575], [22.97619, 120.23603], [22.97614, 120.23616], [22.97611, 120.23627], [22.97601, 120.23665], [22.97587, 120.23726], [22.97586, 120.23729], [22.97583, 120.2374], [22.97579, 120.23751], [22.97575, 120.23761], [22.97568, 120.2378], [22.97553, 120.23803], [22.97547, 120.23812], [22.97533, 120.23829], [22.97527, 120.23836], [22.97509, 120.23859], [22.97496, 120.23886], [22.97483, 120.23922], [22.9748, 120.23942], [22.97458, 120.24095], [22.97457, 120.2411], [22.97454, 120.24123], [22.97449, 120.24149], [22.97445, 120.24159], [22.97441, 120.24175], [22.97439, 120.24184], [22.9739, 120.24341], [22.97374, 120.24396], [22.97358, 120.24451], [22.97352, 120.24472], [22.97339, 120.24518], [22.97262, 120.24776], [22.97254, 120.24806], [22.97248, 120.24824], [22.97244, 120.24838], [22.9723, 120.24884], [22.97226, 120.24899], [22.97222, 120.24912], [22.97209, 120.24959], [22.97207, 120.24965], [22.972, 120.24988], [22.97188, 120.25025], [22.97177, 120.2506], [22.97169, 120.25084], [22.97161, 120.25128], [22.97156, 120.25153], [22.97154, 120.25166], [22.97153, 120.25182], [22.97145, 120.25254], [22.97139, 120.25315], [22.97138, 120.25323], [22.97137, 120.25332], [22.97133, 120.25356], [22.97126, 120.25429], [22.97125, 120.25438], [22.97124, 120.25445], [22.97114, 120.25533], [22.97107, 120.25599], [22.97103, 120.25632], [22.97098, 120.25676], [22.9709, 120.25756], [22.9708, 120.25851], [22.9707, 120.25945], [22.97063, 120.26011], [22.97043, 120.26183], [22.97031, 120.26289], [22.97019, 120.26391], [22.96992, 120.26639], [22.9697, 120.26815], [22.96963, 120.26885], [22.96951, 120.26989], [22.96939, 120.2709], [22.96932, 120.27154], [22.96928, 120.2719], [22.96927, 120.27198], [22.96925, 120.27218], [22.96924, 120.27227], [22.9689, 120.27523], [22.96875, 120.2765], [22.96861, 120.2776], [22.96837, 120.27962], [22.96822, 120.28098], [22.96804, 120.28253], [22.96796, 120.28311], [22.96785, 120.28404], [22.96783, 120.2842], [22.96762, 120.28599], [22.96756, 120.28648], [22.96741, 120.28786], [22.96732, 120.28871], [22.96728, 120.28903], [22.96717, 120.29003], [22.96715, 120.2902], [22.96709, 120.29072], [22.96692, 120.29223], [22.96698, 120.29224], [22.96764, 120.29231], [22.96805, 120.29236], [22.9683, 120.29238], [22.96881, 120.29244], [22.9691, 120.29247], [22.96953, 120.29252], [22.96964, 120.29252], [22.97082, 120.29262], [22.97183, 120.29269]]}, {"day": 1, "fromVenueId": "v_guiren_chicken", "toVenueId": "v_haian_park", "mode": "self-drive", "km": 11.48, "min": 16, "coords": [[22.97183, 120.29269], [22.96964, 120.29252], [22.96953, 120.29252], [22.96881, 120.29244], [22.96805, 120.29236], [22.96764, 120.29231], [22.96722, 120.29021], [22.96749, 120.28787], [22.96785, 120.2847], [22.9679, 120.2842], [22.96797, 120.28369], [22.96812, 120.28252], [22.96831, 120.28098], [22.96869, 120.27762], [22.96897, 120.27523], [22.96931, 120.27228], [22.96934, 120.27199], [22.96938, 120.27155], [22.9697, 120.26886], [22.96978, 120.26816], [22.96999, 120.2664], [22.97025, 120.264], [22.97028, 120.26375], [22.97051, 120.26184], [22.97078, 120.25946], [22.97081, 120.25915], [22.97105, 120.25679], [22.97123, 120.25528], [22.97133, 120.25439], [22.97133, 120.2543], [22.97145, 120.25324], [22.97148, 120.2531], [22.97153, 120.25255], [22.97162, 120.25168], [22.97167, 120.25129], [22.9717, 120.25108], [22.97188, 120.2506], [22.97205, 120.25012], [22.9722, 120.24969], [22.97223, 120.24956], [22.97243, 120.24888], [22.97259, 120.24827], [22.97262, 120.24817], [22.97276, 120.24769], [22.97348, 120.24518], [22.97382, 120.24402], [22.9743, 120.24241], [22.97451, 120.24179], [22.97458, 120.24151], [22.97463, 120.24125], [22.97466, 120.24107], [22.97491, 120.23924], [22.97496, 120.23911], [22.97516, 120.23865], [22.9754, 120.23835], [22.97559, 120.23807], [22.97584, 120.23761], [22.97591, 120.23743], [22.97594, 120.23731], [22.9761, 120.23664], [22.97628, 120.23603], [22.97743, 120.23448], [22.9775, 120.23438], [22.97819, 120.23345], [22.98016, 120.23079], [22.98025, 120.23067], [22.9808, 120.22991], [22.98092, 120.22974], [22.98112, 120.2295], [22.98126, 120.22933], [22.98232, 120.22788], [22.9824, 120.22777], [22.98252, 120.22762], [22.98322, 120.22668], [22.98338, 120.2264], [22.98342, 120.22635], [22.9838, 120.2258], [22.98468, 120.2246], [22.98474, 120.2245], [22.98514, 120.22361], [22.9853, 120.22311], [22.98541, 120.22276], [22.98545, 120.22263], [22.98555, 120.22229], [22.98567, 120.22189], [22.98578, 120.22155], [22.98616, 120.22033], [22.98621, 120.22019], [22.98652, 120.21919], [22.98661, 120.21891], [22.98679, 120.21831], [22.98687, 120.21806], [22.98696, 120.21805], [22.98703, 120.21801], [22.98723, 120.21745], [22.98729, 120.21726], [22.98727, 120.21708], [22.98725, 120.21686], [22.98733, 120.21659], [22.98744, 120.21624], [22.98749, 120.2161], [22.98762, 120.21567], [22.98772, 120.21534], [22.98787, 120.21487], [22.98793, 120.21468], [22.98871, 120.21214], [22.98878, 120.21199], [22.98885, 120.21192], [22.98889, 120.2119], [22.98898, 120.21188], [22.98911, 120.21183], [22.98916, 120.21179], [22.98925, 120.21167], [22.98928, 120.21157], [22.98925, 120.21143], [22.98922, 120.21133], [22.98912, 120.21119], [22.98892, 120.21112], [22.98892, 120.21099], [22.98892, 120.21048], [22.98893, 120.20981], [22.98894, 120.2097], [22.98894, 120.2094], [22.98895, 120.20878], [22.98898, 120.20792], [22.98898, 120.20767], [22.98899, 120.20724], [22.98901, 120.20588], [22.98901, 120.20575], [22.98903, 120.20477], [22.98905, 120.20453], [22.98931, 120.20327], [22.98953, 120.20224], [22.98982, 120.2009], [22.98993, 120.20038], [22.98995, 120.20029], [22.99007, 120.19962], [22.99012, 120.19932], [22.99012, 120.1993], [22.99018, 120.19901], [22.99023, 120.19867], [22.9903, 120.19827], [22.99037, 120.19798], [22.99045, 120.1978], [22.99055, 120.19761], [22.99057, 120.19758], [22.99067, 120.19705], [22.9907, 120.19688], [22.99072, 120.19681], [22.99093, 120.19572], [22.99106, 120.19563], [22.99156, 120.19576], [22.99175, 120.19581], [22.99222, 120.19593], [22.99268, 120.19605], [22.99312, 120.19616], [22.99326, 120.1962], [22.99374, 120.19631], [22.99432, 120.19645], [22.99427, 120.19662]]}, {"day": 1, "fromVenueId": "v_haian_park", "toVenueId": "v_qingshan", "mode": "walk", "km": 0.2, "min": 1, "coords": [[22.99427, 120.19662], [22.99431, 120.1965], [22.99432, 120.19645], [22.99447, 120.19648], [22.99452, 120.19649], [22.99458, 120.19651], [22.99491, 120.19658], [22.99517, 120.19665], [22.99526, 120.19667], [22.99533, 120.1967], [22.99541, 120.19674], [22.99568, 120.19685], [22.99566, 120.1969], [22.9956, 120.1971]]}, {"day": 1, "fromVenueId": "v_qingshan", "toVenueId": "v_onefun", "mode": "walk", "km": 0.96, "min": 2, "coords": [[22.9956, 120.1971], [22.9956, 120.19711], [22.99558, 120.1972], [22.99563, 120.19726], [22.99565, 120.19727], [22.99553, 120.19765], [22.9955, 120.19773], [22.99544, 120.19771], [22.99528, 120.19764], [22.99505, 120.19755], [22.99498, 120.19752], [22.99494, 120.19763], [22.99487, 120.19785], [22.99486, 120.19789], [22.99484, 120.19796], [22.9947, 120.19841], [22.9947, 120.19842], [22.99449, 120.19911], [22.99447, 120.19918], [22.99438, 120.19915], [22.99397, 120.19903], [22.99374, 120.19895], [22.99342, 120.19885], [22.99323, 120.19878], [22.99314, 120.19876], [22.99285, 120.19866], [22.99277, 120.19863], [22.99271, 120.19861], [22.99263, 120.19858], [22.99179, 120.19829], [22.99174, 120.19827], [22.99168, 120.19825], [22.99138, 120.19813], [22.99119, 120.19807], [22.99085, 120.19795], [22.99081, 120.19794], [22.99057, 120.19785], [22.99045, 120.1978], [22.99024, 120.19772], [22.9902, 120.1977], [22.98995, 120.19763], [22.98979, 120.19759], [22.98966, 120.19756], [22.98945, 120.19753], [22.98948, 120.19737], [22.98949, 120.19721], [22.98945, 120.19699], [22.98944, 120.19692]]}, {"day": 1, "fromVenueId": "v_onefun", "toVenueId": "v_snappp", "mode": "walk", "km": 0.26, "min": 1, "coords": [[22.98944, 120.19692], [22.98944, 120.19686], [22.98943, 120.19657], [22.98991, 120.19669], [22.99024, 120.19676], [22.9907, 120.19688], [22.99072, 120.19681], [22.99076, 120.19657], [22.99086, 120.19609]]}, {"day": 1, "fromVenueId": "v_snappp", "toVenueId": "v_snorlax", "mode": "walk", "km": 0.71, "min": 1, "coords": [[22.99086, 120.19609], [22.99076, 120.19657], [22.99072, 120.19681], [22.9907, 120.19688], [22.99069, 120.19693], [22.99067, 120.19705], [22.99057, 120.19756], [22.99057, 120.19758], [22.99055, 120.19761], [22.9905, 120.19772], [22.99045, 120.1978], [22.99024, 120.19772], [22.9902, 120.1977], [22.98995, 120.19763], [22.98979, 120.19759], [22.98966, 120.19756], [22.98945, 120.19753], [22.98929, 120.19751], [22.98907, 120.1975], [22.98851, 120.1975], [22.98744, 120.19751], [22.98738, 120.19751], [22.98732, 120.19751], [22.98698, 120.19752], [22.98638, 120.19753], [22.98633, 120.19753], [22.98633, 120.1976], [22.98638, 120.1976], [22.98642, 120.1976], [22.9869, 120.19759]]}, {"day": 1, "fromVenueId": "v_snorlax", "toVenueId": "v_moma_spectrum", "mode": "walk", "km": 0.74, "min": 1, "coords": [[22.9869, 120.19759], [22.98731, 120.19758], [22.98738, 120.19758], [22.98743, 120.19759], [22.98752, 120.19759], [22.98847, 120.19758], [22.98909, 120.19758], [22.98918, 120.19759], [22.98926, 120.19759], [22.98946, 120.19761], [22.98964, 120.19764], [22.98997, 120.19773], [22.99018, 120.19779], [22.99021, 120.1978], [22.99029, 120.19783], [22.99041, 120.19788], [22.99037, 120.19798], [22.99031, 120.19817], [22.9903, 120.19827], [22.99023, 120.19867], [22.99018, 120.19897], [22.99018, 120.19901], [22.99013, 120.19924], [22.99012, 120.1993], [22.99012, 120.19932], [22.9901, 120.19941], [22.99007, 120.19962], [22.99001, 120.19992], [22.98995, 120.20029], [22.98993, 120.20038], [22.99006, 120.20041], [22.99046, 120.20048], [22.99045, 120.20056], [22.99043, 120.20068]]}, {"day": 1, "fromVenueId": "v_moma_spectrum", "toVenueId": "v_acai", "mode": "walk", "km": 0.38, "min": 1, "coords": [[22.99043, 120.20068], [22.99045, 120.20056], [22.99046, 120.20048], [22.99006, 120.20041], [22.98993, 120.20038], [22.98995, 120.20029], [22.99001, 120.19992], [22.99007, 120.19962], [22.9901, 120.19941], [22.99012, 120.19932], [22.99012, 120.1993], [22.99013, 120.19924], [22.99018, 120.19901], [22.99018, 120.19897], [22.99023, 120.19867], [22.9903, 120.19827], [22.99031, 120.19817], [22.99037, 120.19798], [22.99041, 120.19788], [22.99045, 120.1978], [22.9905, 120.19772], [22.99055, 120.19761], [22.99057, 120.19758], [22.9906, 120.19759]]}, {"day": 1, "fromVenueId": "v_acai", "toVenueId": "v_haian_park", "mode": "walk", "km": 0.61, "min": 1, "coords": [[22.9906, 120.19759], [22.99057, 120.19758], [22.99057, 120.19756], [22.99067, 120.19705], [22.99069, 120.19693], [22.9907, 120.19688], [22.99072, 120.19681], [22.99076, 120.19657], [22.99093, 120.19572], [22.99095, 120.19561], [22.99106, 120.19563], [22.99156, 120.19576], [22.99167, 120.19579], [22.99175, 120.19581], [22.99214, 120.19591], [22.99222, 120.19593], [22.99227, 120.19594], [22.99268, 120.19605], [22.99312, 120.19616], [22.9932, 120.19618], [22.99326, 120.1962], [22.99332, 120.19621], [22.99374, 120.19631], [22.99432, 120.19645], [22.99431, 120.1965], [22.99427, 120.19662]]}, {"day": 1, "fromVenueId": "v_haian_park", "toVenueId": "v_chiayi", "mode": "self-drive", "km": 70.85, "min": 62, "coords": [[22.99427, 120.19662], [22.99458, 120.19651], [22.99533, 120.1967], [22.99646, 120.19718], [22.99688, 120.19735], [22.9983, 120.1979], [22.99931, 120.19831], [23.00046, 120.1988], [23.00001, 120.20014], [23.00021, 120.2017], [23.00238, 120.20336], [23.00316, 120.20397], [23.00546, 120.20571], [23.00617, 120.20605], [23.00777, 120.20686], [23.00912, 120.20766], [23.01047, 120.2084], [23.01165, 120.20883], [23.01323, 120.20938], [23.0142, 120.20973], [23.01537, 120.21022], [23.01631, 120.21082], [23.01794, 120.21217], [23.01882, 120.21294], [23.02008, 120.214], [23.02086, 120.21487], [23.02354, 120.21821], [23.02433, 120.21915], [23.02535, 120.22025], [23.02704, 120.22206], [23.02922, 120.2244], [23.03037, 120.22562], [23.03116, 120.22647], [23.03216, 120.22754], [23.03316, 120.22849], [23.03439, 120.22962], [23.03534, 120.23054], [23.0373, 120.23265], [23.03939, 120.23507], [23.04062, 120.23652], [23.04122, 120.23761], [23.04142, 120.23901], [23.04147, 120.2406], [23.04154, 120.24297], [23.04166, 120.24644], [23.04169, 120.2475], [23.04175, 120.249], [23.04171, 120.25239], [23.04125, 120.25263], [23.04084, 120.25222], [23.041, 120.25172], [23.04139, 120.25163], [23.04239, 120.25175], [23.04353, 120.25203], [23.04451, 120.25219], [23.04582, 120.25237], [23.04836, 120.25274], [23.05275, 120.25325], [23.05775, 120.25345], [23.06161, 120.25342], [23.06438, 120.25338], [23.06963, 120.25316], [23.07401, 120.2528], [23.07771, 120.25248], [23.08901, 120.25101], [23.09891, 120.24916], [23.10482, 120.2478], [23.11117, 120.24597], [23.11517, 120.24459], [23.11754, 120.24368], [23.12212, 120.24179], [23.12508, 120.24045], [23.13407, 120.23624], [23.14161, 120.23303], [23.14496, 120.23202], [23.14939, 120.23113], [23.15249, 120.23081], [23.15682, 120.23074], [23.15962, 120.23097], [23.16288, 120.23142], [23.17095, 120.23341], [23.1801, 120.2354], [23.18578, 120.23609], [23.19731, 120.23649], [23.20619, 120.23682], [23.21229, 120.23759], [23.2139, 120.23793], [23.22028, 120.23955], [23.22469, 120.24111], [23.22988, 120.24344], [23.236, 120.2467], [23.23889, 120.24826], [23.24903, 120.25378], [23.2546, 120.25677], [23.26567, 120.26207], [23.27188, 120.26544], [23.2776, 120.27043], [23.2893, 120.27986], [23.29595, 120.28311], [23.30117, 120.28642], [23.3039, 120.28843], [23.30745, 120.29103], [23.31038, 120.29301], [23.31308, 120.29467], [23.31741, 120.29702], [23.32208, 120.29943], [23.3297, 120.30367], [23.33388, 120.30671], [23.33833, 120.31066], [23.34163, 120.31421], [23.34473, 120.31822], [23.35345, 120.33179], [23.35949, 120.34008], [23.36575, 120.3461], [23.37207, 120.35029], [23.37856, 120.35318], [23.38397, 120.35467], [23.39314, 120.35555], [23.39912, 120.35532], [23.40422, 120.35506], [23.41545, 120.35501], [23.4206, 120.35574], [23.42794, 120.35778], [23.43241, 120.35963], [23.44044, 120.36427], [23.45081, 120.37133], [23.45793, 120.37486], [23.47034, 120.37802], [23.47662, 120.38007], [23.48724, 120.38558], [23.49039, 120.38794], [23.49272, 120.3901], [23.49357, 120.3934], [23.49339, 120.39454], [23.49214, 120.39712], [23.49038, 120.40288], [23.48805, 120.4107], [23.48643, 120.41604], [23.48517, 120.42002], [23.48427, 120.42281], [23.48319, 120.42455], [23.48139, 120.4277], [23.48052, 120.4292], [23.47951, 120.43097], [23.47824, 120.43314], [23.47741, 120.43431], [23.47594, 120.43448], [23.47539, 120.43484], [23.47488, 120.43575], [23.47484, 120.4366], [23.47499, 120.43887], [23.47509, 120.43938], [23.47655, 120.4401], [23.47704, 120.44034], [23.4774, 120.44057], [23.47843, 120.44152], [23.47926, 120.44233], [23.47938, 120.44412], [23.47972, 120.44735], [23.47987, 120.44912]]}, {"day": 1, "fromVenueId": "v_chiayi", "toVenueId": "v_huwei", "mode": "self-drive", "km": 35.09, "min": 34, "coords": [[23.47987, 120.44912], [23.47978, 120.44847], [23.47972, 120.44735], [23.47963, 120.4462], [23.47938, 120.44412], [23.47929, 120.44292], [23.47926, 120.44233], [23.47925, 120.44212], [23.47856, 120.44143], [23.47832, 120.44123], [23.47768, 120.44066], [23.47759, 120.44057], [23.47736, 120.44035], [23.47717, 120.44025], [23.4769, 120.44013], [23.4766, 120.43999], [23.47632, 120.43986], [23.4761, 120.43976], [23.47506, 120.43894], [23.47501, 120.43839], [23.47497, 120.43755], [23.47487, 120.43619], [23.47493, 120.4358], [23.47505, 120.43547], [23.47514, 120.43528], [23.47564, 120.43468], [23.47595, 120.43459], [23.47606, 120.43457], [23.47734, 120.43442], [23.47762, 120.43437], [23.47773, 120.43416], [23.47831, 120.43316], [23.47846, 120.43292], [23.47958, 120.43102], [23.48022, 120.42994], [23.48037, 120.42968], [23.48098, 120.42865], [23.48201, 120.42691], [23.48233, 120.42644], [23.48335, 120.42467], [23.48429, 120.42307], [23.4845, 120.4227], [23.48462, 120.42239], [23.48572, 120.41868], [23.48624, 120.41698], [23.48687, 120.41494], [23.48744, 120.41311], [23.4894, 120.40656], [23.49206, 120.39791], [23.49282, 120.39601], [23.49345, 120.39465], [23.4939, 120.39398], [23.49431, 120.39374], [23.49495, 120.39366], [23.49634, 120.39368], [23.49688, 120.39388], [23.49744, 120.39427], [23.49908, 120.3957], [23.49991, 120.39646], [23.50081, 120.39717], [23.50328, 120.39911], [23.50763, 120.40168], [23.51046, 120.40282], [23.51325, 120.40353], [23.51582, 120.40395], [23.51869, 120.40424], [23.52138, 120.40448], [23.52794, 120.40606], [23.52994, 120.40686], [23.53676, 120.40944], [23.55528, 120.41654], [23.55786, 120.41751], [23.55887, 120.4179], [23.5652, 120.42034], [23.57103, 120.42308], [23.57235, 120.42377], [23.57677, 120.42617], [23.57926, 120.42752], [23.58204, 120.42897], [23.5865, 120.43103], [23.58978, 120.43235], [23.5921, 120.43309], [23.59707, 120.43444], [23.60722, 120.43642], [23.60868, 120.43662], [23.61221, 120.43721], [23.61635, 120.43793], [23.61883, 120.43838], [23.62207, 120.4389], [23.62559, 120.43962], [23.6345, 120.44169], [23.64349, 120.44446], [23.6471, 120.44588], [23.65513, 120.4494], [23.65725, 120.45046], [23.66055, 120.45209], [23.6635, 120.45388], [23.66438, 120.45453], [23.66506, 120.45508], [23.6655, 120.45534], [23.66656, 120.45574], [23.66763, 120.45636], [23.66842, 120.45696], [23.66863, 120.4574], [23.66865, 120.45771], [23.66851, 120.45804], [23.66815, 120.45822], [23.66787, 120.45815], [23.66767, 120.4579], [23.66759, 120.45752], [23.66764, 120.45718], [23.66807, 120.45656], [23.66917, 120.45556], [23.66984, 120.45516], [23.67041, 120.45484], [23.67084, 120.45442], [23.67174, 120.45334], [23.67257, 120.45253], [23.67358, 120.45154], [23.67581, 120.44934], [23.67712, 120.44794], [23.67873, 120.44598], [23.6804, 120.44362], [23.68143, 120.44174], [23.68227, 120.4399], [23.68332, 120.43671], [23.68373, 120.43478], [23.68417, 120.43205], [23.6845, 120.4297], [23.68477, 120.42804], [23.68518, 120.4261], [23.68596, 120.42346], [23.68699, 120.42093], [23.6893, 120.41653], [23.6897, 120.41585], [23.69026, 120.41568], [23.69207, 120.41771], [23.69358, 120.41935], [23.69418, 120.42004], [23.69522, 120.42123], [23.69636, 120.42251], [23.69694, 120.42317], [23.6979, 120.42391], [23.69837, 120.42427], [23.69873, 120.42451], [23.70012, 120.42552], [23.70049, 120.42579], [23.70125, 120.42633], [23.70206, 120.42691], [23.70274, 120.4274], [23.70318, 120.42771], [23.70436, 120.42856], [23.70506, 120.42906], [23.7052, 120.42916], [23.70589, 120.42966], [23.70689, 120.43037], [23.70744, 120.43077], [23.70788, 120.43108], [23.70796, 120.43114], [23.70817, 120.43132]]}]}}
   </script>
   <script>
 /* Trip Planner Kit — Multi-Room Google Apps Script Sync Manager (window.TripSync) */
@@ -1163,6 +1332,7 @@ body.view-guest .organizer-only {
 })(typeof window !== "undefined" ? window : globalThis);
 
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
 /* Trip Planner Kit — Interactive Voting, Budget Calculator, Itinerary & Packing App */
 (function () {
@@ -1391,7 +1561,8 @@ body.view-guest .organizer-only {
         return '<a class="btn btn-outline-light btn-sm" href="' + esc(SLUG + "-" + d.id + ".ics") + '" download>下載 ' + esc(d.label) + " .ics</a>";
       });
       if (CFG.hasRoutePoster) {
-        heroLinks.push('<a class="btn btn-outline-light btn-sm" href="' + esc(SLUG + "-route-poster.svg") + '" target="_blank" rel="noopener noreferrer">路線總覽圖</a>');
+        var posterFile = CFG.hasRoutePosterPng ? (SLUG + "-route-poster.png") : (SLUG + "-route-poster.svg");
+        heroLinks.push('<a class="btn btn-outline-light btn-sm" href="' + esc(posterFile) + '" target="_blank" rel="noopener noreferrer">路線總覽圖</a>');
       }
       if (CFG.hasBattleKit) {
         heroLinks.push('<a class="btn btn-outline-light btn-sm" href="' + esc(SLUG + "-battle-kit.html") + '" target="_blank" rel="noopener noreferrer">離線列印手冊</a>');
@@ -1641,17 +1812,39 @@ body.view-guest .organizer-only {
         "</button>" + optCHtml + "</div></div>";
     }).join("");
 
+    var windowsList = DATA.windows || [];
+    var durationsList = DATA.durations || [];
+    var staysList = DATA.stays || [];
+    var abList = DATA.abChoices || [];
+
+    var lockedBits = [];
+    if (windowsList.length === 1) lockedBits.push("檔期：" + windowsList[0].label);
+    if (durationsList.length === 1) lockedBits.push("天數：" + durationsList[0].label);
+    if (staysList.length === 1) lockedBits.push("住宿：" + staysList[0].name);
+    var lockedHtml = lockedBits.length
+      ? '<div class="locked-vote-summary"><span class="badge badge-ok">已鎖定</span> ' + esc(lockedBits.join(" · ")) + "</div>"
+      : "";
+
+    var sectionsHtml = [];
+    var secIdx = 1;
+    if (windowsList.length > 1) {
+      sectionsHtml.push('<div class="vote-group"><h3>' + (secIdx++) + '. 有空的出發檔期（可複選）</h3><div class="choice-grid">' + winHtml + "</div></div>");
+    }
+    if (durationsList.length > 1) {
+      sectionsHtml.push('<div class="vote-group"><h3>' + (secIdx++) + '. 偏好天數（單選）</h3><div class="choice-grid">' + durHtml + "</div></div>");
+    }
+    if (staysList.length > 1) {
+      sectionsHtml.push('<div class="vote-group"><h3>' + (secIdx++) + '. 偏好住宿（單選）</h3><div class="choice-grid">' + stayHtml + "</div></div>");
+    }
+    if (abList.length) {
+      sectionsHtml.push('<div class="vote-group"><h3>' + (secIdx++) + '. 現場選項決策（點選即時同步）</h3>' + abHtml + "</div>");
+    }
+    sectionsHtml.push('<div class="vote-group"><h3>' + (secIdx++) + '. ' + (IS_COUPLE ? "兩人" : "成員") + '飲食忌口／地雷（可複選，自動彙整）</h3><div class="dietary-grid">' + dietHtml + "</div></div>");
+
     panel.innerHTML =
       '<div class="small">目前操作：<strong>' + esc(voterName(state.activeVoterId)) + "</strong>（點選後自動保存並同步）</div>" +
-      '<div class="vote-group"><h3>1. 有空的出發檔期（可複選）</h3><div class="choice-grid">' + winHtml + "</div></div>" +
-      '<div class="vote-group"><h3>2. 偏好天數（單選）</h3><div class="choice-grid">' + durHtml + "</div></div>" +
-      (DATA.stays && DATA.stays.length
-        ? '<div class="vote-group"><h3>3. 偏好住宿（單選）</h3><div class="choice-grid">' + stayHtml + "</div></div>"
-        : "") +
-      (abList.length
-        ? '<div class="vote-group"><h3>現場選項決策（點選即時同步）</h3>' + abHtml + "</div>"
-        : "") +
-      '<div class="vote-group"><h3>' + (IS_COUPLE ? "兩人" : "成員") + '飲食忌口／地雷（可複選，自動彙整）</h3><div class="dietary-grid">' + dietHtml + "</div></div>";
+      lockedHtml +
+      sectionsHtml.join("");
 
     panel.querySelectorAll("[data-multi]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -1691,12 +1884,14 @@ body.view-guest .organizer-only {
     var nb = pb.nickname || COUPLE_NAMES[1];
     var rows = [];
 
-    var wa = (pa.multiPicks && pa.multiPicks.window) || [];
-    var wb = (pb.multiPicks && pb.multiPicks.window) || [];
-    var inter = (DATA.windows || []).filter(function (w) { return wa.indexOf(w.id) >= 0 && wb.indexOf(w.id) >= 0; });
-    if (!wa.length && !wb.length) rows.push({ topic: "出發檔期", status: "pending", text: "等待兩人勾選" });
-    else if (inter.length) rows.push({ topic: "出發檔期", status: "agreed", text: "共同有空：" + inter.map(function (w) { return w.label; }).join("、") });
-    else rows.push({ topic: "出發檔期", status: "diverged", text: na + " 與 " + nb + " 尚無共同有空檔期" });
+    if ((DATA.windows || []).length > 1) {
+      var wa = (pa.multiPicks && pa.multiPicks.window) || [];
+      var wb = (pb.multiPicks && pb.multiPicks.window) || [];
+      var inter = (DATA.windows || []).filter(function (w) { return wa.indexOf(w.id) >= 0 && wb.indexOf(w.id) >= 0; });
+      if (!wa.length && !wb.length) rows.push({ topic: "出發檔期", status: "pending", text: "等待兩人勾選" });
+      else if (inter.length) rows.push({ topic: "出發檔期", status: "agreed", text: "共同有空：" + inter.map(function (w) { return w.label; }).join("、") });
+      else rows.push({ topic: "出發檔期", status: "diverged", text: na + " 與 " + nb + " 尚無共同有空檔期" });
+    }
 
     function cmp(topic, key, mapFn) {
       var va = (pa.votes && pa.votes[key]) || "";
@@ -1706,8 +1901,12 @@ body.view-guest .organizer-only {
       else if (va && vb) rows.push({ topic: topic, status: "diverged", text: na + " 選「" + mapFn(va) + "」／" + nb + " 選「" + mapFn(vb) + "」" });
       else rows.push({ topic: topic, status: "pending", text: "等待 " + (va ? nb : na) + " 選擇" });
     }
-    cmp("天數", "duration", function (id) { var d = (DATA.durations || []).find(function (x) { return x.id === id; }); return d ? d.label : id; });
-    cmp("住宿", "stay", function (id) { var s = (DATA.stays || []).find(function (x) { return x.id === id; }); return s ? s.name : id; });
+    if ((DATA.durations || []).length > 1) {
+      cmp("天數", "duration", function (id) { var d = (DATA.durations || []).find(function (x) { return x.id === id; }); return d ? d.label : id; });
+    }
+    if ((DATA.stays || []).length > 1) {
+      cmp("住宿", "stay", function (id) { var s = (DATA.stays || []).find(function (x) { return x.id === id; }); return s ? s.name : id; });
+    }
     (DATA.abChoices || []).forEach(function (ch) {
       cmp(ch.title, "ab_" + ch.id, function (v) {
         if (v === "A") return (ch.optionA && ch.optionA.label) || "A";
@@ -2166,96 +2365,448 @@ body.view-guest .organizer-only {
   }
 
   var MAP_COLORS = ["#0f6b82", "#c85a32", "#4c428c", "#2d6a4f", "#b07d16", "#a8385d"];
+  var routeMapInstance = null;
+
+  function haversineKm(aLat, aLng, bLat, bLng) {
+    var R = 6371;
+    var p1 = aLat * Math.PI / 180;
+    var p2 = bLat * Math.PI / 180;
+    var dp = (bLat - aLat) * Math.PI / 180;
+    var dl = (bLng - aLng) * Math.PI / 180;
+    var s = Math.sin(dp / 2) * Math.sin(dp / 2) +
+      Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(s)));
+  }
+
+  function shortLabel(name) {
+    var s = String(name || "").replace(/[（(][^）)]*[）)]/g, "").trim();
+    return s.length > 9 ? s.slice(0, 9) : s;
+  }
+
+  function buildRoutePresets(stops, pins, stays, days) {
+    var allPts = pins.concat(stays.map(function (st) { return { lat: st.lat, lng: st.lng }; }));
+    var maxSpan = 0;
+    for (var i = 0; i < allPts.length; i++) {
+      for (var j = i + 1; j < allPts.length; j++) {
+        var d = haversineKm(allPts[i].lat, allPts[i].lng, allPts[j].lat, allPts[j].lng);
+        if (d > maxSpan) maxSpan = d;
+      }
+    }
+
+    var presets = [];
+    if (maxSpan > 35 && pins.length >= 4) {
+      var bestCore = [];
+      pins.forEach(function (c) {
+        var sub = pins.filter(function (p) { return haversineKm(c.lat, c.lng, p.lat, p.lng) <= 20; });
+        if (sub.length > bestCore.length) bestCore = sub;
+      });
+      if (bestCore.length >= 3 && bestCore.length < pins.length) {
+        presets.push({ id: "core", label: "目的地全景", pts: bestCore });
+      }
+    }
+    var bestWalk = [];
+    pins.forEach(function (c) {
+      var sub = pins.filter(function (p) { return haversineKm(c.lat, c.lng, p.lat, p.lng) <= 2.5; });
+      if (sub.length > bestWalk.length) bestWalk = sub;
+    });
+    var coreLen = presets.length ? presets[0].pts.length : pins.length;
+    if (bestWalk.length >= 3 && bestWalk.length < coreLen) {
+      presets.push({ id: "walk", label: "市區步行圈放大", pts: bestWalk });
+    }
+    presets.push({ id: "all", label: "全路線總覽", pts: allPts });
+    if ((days || []).length > 1) {
+      (days || []).forEach(function (day, dIdx) {
+        var dPts = stops.filter(function (s) { return s.dIdx === dIdx; });
+        if (dPts.length >= 2) {
+          presets.push({ id: "day_" + dIdx, label: "Day " + (day.day || dIdx + 1), pts: dPts });
+        }
+      });
+    }
+    return { presets: presets, defaultId: presets[0].id };
+  }
+
+  function buildPopupHtml(pin) {
+    var rows = pin.visits.map(function (v) {
+      var t = v.time ? (v.time + (v.endTime ? "–" + v.endTime : "")) : "";
+      return '<div class="map-popup-meta"><strong>#' + v.seq + "</strong> " +
+        (v.isStay ? "住宿" : ("Day " + v.day)) + (t ? " · " + esc(t) : "") +
+        (v.isSignature ? " · ✨主峰" : "") + "</div>";
+    }).join("");
+    var tip = pin.visits[0].note || pin.visits[0].openHours || "";
+    var mapUrl = pin.visits[0].mapUrl || ("https://www.google.com/maps/search/?api=1&query=" + pin.lat + "," + pin.lng);
+    return '<div class="map-popup-title">' + esc(pin.label) + "</div>" +
+      rows +
+      (tip ? '<div class="map-popup-meta">' + esc(tip) + "</div>" : "") +
+      '<a class="map-popup-link" href="' + esc(mapUrl) + '" target="_blank" rel="noopener noreferrer">在 Google Maps 開啟 →</a>';
+  }
+
+  function renderOfflineSvgMap(svgBox, stops, pins, stays, legs, activePts, onSelectPin) {
+    var lats = activePts.map(function (p) { return p.lat; });
+    var lngs = activePts.map(function (p) { return p.lng; });
+    var minLat = Math.min.apply(null, lats);
+    var maxLat = Math.max.apply(null, lats);
+    var minLng = Math.min.apply(null, lngs);
+    var maxLng = Math.max.apply(null, lngs);
+    var padLat = Math.max((maxLat - minLat) * 0.18, 0.0025);
+    var padLng = Math.max((maxLng - minLng) * 0.18, 0.003);
+    minLat -= padLat; maxLat += padLat;
+    minLng -= padLng; maxLng += padLng;
+    var spanLat = Math.max(maxLat - minLat, 0.005);
+    var spanLng = Math.max(maxLng - minLng, 0.005);
+
+    var W = 800, H = 400, MX = 48, MY = 34;
+    function proj(lat, lng) {
+      return [
+        MX + ((lng - minLng) / spanLng) * (W - MX * 2),
+        (H - MY) - ((lat - minLat) / spanLat) * (H - MY * 2)
+      ];
+    }
+
+    var scaleKm = haversineKm((minLat + maxLat) / 2, minLng, (minLat + maxLat) / 2, minLng + spanLng * 0.2);
+    var scaleTxt = scaleKm >= 1 ? (scaleKm.toFixed(1) + " km") : (Math.round(scaleKm * 1000) + " m");
+
+    var parts = [
+      '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="行程路線示意圖">',
+      '<defs><linearGradient id="mapBgGrad" x1="0" y1="0" x2="1" y2="1">',
+      '<stop offset="0%" stop-color="#e8f0f2"/><stop offset="55%" stop-color="#f3eee6"/><stop offset="100%" stop-color="#e9efe9"/>',
+      '</linearGradient><clipPath id="mapClip"><rect x="12" y="12" width="' + (W - 24) + '" height="' + (H - 24) + '" rx="12"/></clipPath></defs>',
+      '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#mapBgGrad)"/>',
+      '<g clip-path="url(#mapClip)">'
+    ];
+    for (var gx = 80; gx < W; gx += 80) {
+      parts.push('<line x1="' + gx + '" y1="12" x2="' + gx + '" y2="' + (H - 12) + '" stroke="#cfd8dc" stroke-width="1" stroke-dasharray="3 6" opacity="0.7"/>');
+    }
+    for (var gy = 60; gy < H; gy += 60) {
+      parts.push('<line x1="12" y1="' + gy + '" x2="' + (W - 12) + '" y2="' + gy + '" stroke="#cfd8dc" stroke-width="1" stroke-dasharray="3 6" opacity="0.7"/>');
+    }
+
+    legs.forEach(function (leg) {
+      if (!leg.coords || leg.coords.length < 2) return;
+      var col = leg.isReturn ? "#6b7d8b" : MAP_COLORS[(leg.day - 1) % MAP_COLORS.length];
+      var dStr = leg.coords.map(function (c, i) {
+        var xy = proj(c[0], c[1]);
+        return (i === 0 ? "M" : "L") + xy[0].toFixed(1) + "," + xy[1].toFixed(1);
+      }).join(" ");
+      parts.push('<path d="' + dStr + '" fill="none" stroke="#ffffff" stroke-width="' + (leg.mode === "walk" ? 5.5 : 7) + '" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>');
+      parts.push('<path d="' + dStr + '" fill="none" stroke="' + col + '" stroke-width="' + (leg.mode === "walk" ? 3 : 4) + '"' + ((leg.mode === "walk" || leg.isReturn) ? ' stroke-dasharray="6 6"' : "") + ' stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>');
+    });
+
+    var placedBoxes = [];
+    function tryPlaceLabel(x, y, text) {
+      var w = Math.max(54, text.length * 12 + 12);
+      var h = 20;
+      var offsets = [[16, -10], [16, 14], [-w - 14, -10], [-w - 14, 14], [-w / 2, -28], [-w / 2, 18]];
+      for (var k = 0; k < offsets.length; k++) {
+        var bx = Math.max(18, Math.min(W - w - 18, x + offsets[k][0]));
+        var by = Math.max(18, Math.min(H - h - 18, y + offsets[k][1]));
+        var collide = placedBoxes.some(function (b) {
+          return !(bx + w + 4 < b[0] || bx > b[0] + b[2] + 4 || by + h + 2 < b[1] || by > b[1] + b[3] + 2);
+        });
+        if (!collide) {
+          placedBoxes.push([bx, by, w, h]);
+          return [bx, by, w, h];
+        }
+      }
+      return null;
+    }
+
+    pins.forEach(function (pin, idx) {
+      var xy = proj(pin.lat, pin.lng);
+      if (xy[0] < -10 || xy[0] > W + 10 || xy[1] < -10 || xy[1] > H + 10) return;
+      var col = MAP_COLORS[pin.dIdx % MAP_COLORS.length];
+      var lbl = pin.visits.map(function (v) { return v.seq; }).join("·");
+      var r = lbl.length > 2 ? 14 : 12;
+      var sLbl = shortLabel(pin.label);
+      var box = tryPlaceLabel(xy[0], xy[1], sLbl);
+      parts.push('<g class="map-node" data-pin-idx="' + idx + '">');
+      if (box) {
+        parts.push('<rect x="' + box[0].toFixed(1) + '" y="' + box[1].toFixed(1) + '" width="' + box[2].toFixed(1) + '" height="' + box[3] + '" rx="6" fill="#ffffff" stroke="#d0dbe0" stroke-width="1" opacity="0.92"/>');
+        parts.push('<text x="' + (box[0] + 6).toFixed(1) + '" y="' + (box[1] + 14).toFixed(1) + '" font-size="11.5" font-weight="600" fill="#18232d">' + esc(sLbl) + "</text>");
+      }
+      parts.push('<circle cx="' + xy[0].toFixed(1) + '" cy="' + xy[1].toFixed(1) + '" r="' + r + '" fill="' + col + '" stroke="#ffffff" stroke-width="2.5"/>');
+      parts.push('<text x="' + xy[0].toFixed(1) + '" y="' + (xy[1] + 4).toFixed(1) + '" text-anchor="middle" font-size="' + (lbl.length > 3 ? 9 : 11) + '" font-weight="800" fill="#ffffff">' + esc(lbl) + "</text>");
+      parts.push("</g>");
+    });
+    parts.push("</g>");
+    // Compass + scale bar
+    parts.push('<g transform="translate(' + (W - 44) + ',38)"><circle cx="0" cy="0" r="18" fill="#ffffff" opacity="0.9" stroke="#cfd8dc"/><polygon points="0,-12 4,3 0,0 -4,3" fill="#0f6b82"/><text x="0" y="13" text-anchor="middle" font-size="8" font-weight="700" fill="#506170">N</text></g>');
+    parts.push('<g transform="translate(26,' + (H - 26) + ')"><rect x="-8" y="-14" width="' + ((W - MX * 2) * 0.2 + 16).toFixed(0) + '" height="22" rx="6" fill="#ffffff" opacity="0.88"/><line x1="0" y1="0" x2="' + ((W - MX * 2) * 0.2).toFixed(0) + '" y2="0" stroke="#18232d" stroke-width="2"/><text x="' + (((W - MX * 2) * 0.2) / 2).toFixed(0) + '" y="-4" text-anchor="middle" font-size="10" font-weight="700" fill="#18232d">約 ' + esc(scaleTxt) + "</text></g>");
+    parts.push("</svg>");
+    svgBox.innerHTML = parts.join("");
+
+    svgBox.querySelectorAll("[data-pin-idx]").forEach(function (g) {
+      g.addEventListener("click", function () {
+        var pin = pins[Number(g.getAttribute("data-pin-idx"))];
+        if (pin && onSelectPin) onSelectPin(pin);
+      });
+    });
+  }
 
   function renderRouteMap(days, venueMap) {
     var wrap = document.getElementById("route-map-wrap");
+    var canvasEl = document.getElementById("route-map-canvas");
     var svgBox = document.getElementById("route-map-svg");
+    var btnsBox = document.getElementById("route-view-btns");
+    var stripBox = document.getElementById("route-stop-strip");
+    var summaryEl = document.getElementById("route-map-summary");
     var detail = document.getElementById("route-map-detail");
     var gmapsLink = document.getElementById("route-gmaps-link");
     if (!wrap || !svgBox) return;
 
-    var pts = [];
-    var dirWaypoints = [];
+    if (routeMapInstance) {
+      try { routeMapInstance.remove(); } catch (e) {}
+      routeMapInstance = null;
+    }
+
+    var stops = [];
+    var seq = 0;
     (days || []).forEach(function (day, dIdx) {
       (day.slots || []).forEach(function (sl) {
         var v = sl.venueId ? venueMap[sl.venueId] : null;
         if (v && typeof v.lat === "number" && typeof v.lng === "number") {
-          pts.push({ lat: v.lat, lng: v.lng, day: day.day || dIdx + 1, dIdx: dIdx, label: v.name || sl.title, time: sl.startTime, note: sl.note || v.openHours || "", isStay: false });
-          dirWaypoints.push(v.lat + "," + v.lng);
+          seq += 1;
+          stops.push({
+            seq: seq,
+            venueId: v.id,
+            lat: v.lat,
+            lng: v.lng,
+            day: day.day || dIdx + 1,
+            dIdx: dIdx,
+            label: v.name || sl.title,
+            time: sl.startTime || "",
+            endTime: sl.endTime || "",
+            note: sl.note || v.insiderTip || "",
+            openHours: v.openHours || "",
+            mapUrl: sl.mapUrl || v.mapUrl || "",
+            travelMode: sl.travelMode || CFG.mode || "self-drive",
+            isSignature: Boolean(sl.isSignature),
+            isStay: false
+          });
         }
       });
     });
+    var stays = [];
     (DATA.stays || []).forEach(function (st) {
       if (typeof st.lat === "number" && typeof st.lng === "number") {
-        pts.push({ lat: st.lat, lng: st.lng, day: 0, dIdx: 0, label: "宿：" + st.name, time: st.checkInTime || "", note: st.area || "", isStay: true });
+        stays.push({
+          lat: st.lat,
+          lng: st.lng,
+          label: "宿：" + st.name,
+          time: st.checkInTime || "",
+          note: st.area || "",
+          isStay: true
+        });
       }
     });
 
-    if (pts.length < 2) {
+    if (stops.length + stays.length < 2) {
       wrap.style.display = "none";
       return;
     }
     wrap.style.display = "";
 
-    var lats = pts.map(function (p) { return p.lat; });
-    var lngs = pts.map(function (p) { return p.lng; });
-    var minLat = Math.min.apply(null, lats);
-    var maxLat = Math.max.apply(null, lats);
-    var minLng = Math.min.apply(null, lngs);
-    var maxLng = Math.max.apply(null, lngs);
-    var spanLat = Math.max(maxLat - minLat, 0.01);
-    var spanLng = Math.max(maxLng - minLng, 0.01);
-
-    function proj(lat, lng) {
-      return [
-        70 + ((lng - minLng) / spanLng) * 660,
-        320 - ((lat - minLat) / spanLat) * 260
-      ];
-    }
-
-    var svgParts = ['<svg viewBox="0 0 800 380" role="img" aria-label="行程離線路線圖">'];
-    var byDay = {};
-    pts.forEach(function (p) {
-      if (p.isStay) return;
-      byDay[p.dIdx] = byDay[p.dIdx] || [];
-      byDay[p.dIdx].push(p);
-    });
-    Object.keys(byDay).forEach(function (k) {
-      var list = byDay[k];
-      if (list.length < 2) return;
-      var col = MAP_COLORS[Number(k) % MAP_COLORS.length];
-      var poly = list.map(function (p) {
-        var xy = proj(p.lat, p.lng);
-        return xy[0].toFixed(1) + "," + xy[1].toFixed(1);
-      }).join(" ");
-      svgParts.push('<polyline points="' + poly + '" fill="none" stroke="' + col + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>');
-    });
-
-    pts.forEach(function (p, idx) {
-      var xy = proj(p.lat, p.lng);
-      var x = xy[0].toFixed(1);
-      var y = xy[1].toFixed(1);
-      if (p.isStay) {
-        svgParts.push('<g class="map-node" data-pt-idx="' + idx + '"><polygon points="' + x + ',' + (xy[1] - 11).toFixed(1) + ' ' + (xy[0] + 11).toFixed(1) + ',' + y + ' ' + x + ',' + (xy[1] + 11).toFixed(1) + ' ' + (xy[0] - 11).toFixed(1) + ',' + y + '" fill="#2d6a4f" stroke="#fff" stroke-width="2.5"/><text x="' + (xy[0] + 14).toFixed(1) + '" y="' + (xy[1] + 4).toFixed(1) + '" font-size="13" fill="#18232d">' + esc(p.label.slice(0, 12)) + "</text></g>");
+    // Merge identical coordinates so return trips don't stack overlapping badges
+    var pins = [];
+    stops.forEach(function (s) {
+      var found = pins.find(function (p) {
+        return Math.abs(p.lat - s.lat) < 0.00015 && Math.abs(p.lng - s.lng) < 0.00015;
+      });
+      if (found) {
+        found.visits.push(s);
       } else {
-        var col = MAP_COLORS[p.dIdx % MAP_COLORS.length];
-        svgParts.push('<g class="map-node" data-pt-idx="' + idx + '"><circle cx="' + x + '" cy="' + y + '" r="11" fill="' + col + '" stroke="#fff" stroke-width="2.5"/><text x="' + x + '" y="' + (xy[1] + 4).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">D' + esc(p.day) + '</text><text x="' + (xy[0] + 14).toFixed(1) + '" y="' + (xy[1] + 4).toFixed(1) + '" font-size="13" fill="#18232d">' + esc(p.label.slice(0, 12)) + "</text></g>");
+        pins.push({ lat: s.lat, lng: s.lng, label: s.label, dIdx: s.dIdx, visits: [s] });
       }
     });
-    svgParts.push("</svg>");
-    svgBox.innerHTML = svgParts.join("");
 
-    svgBox.querySelectorAll("[data-pt-idx]").forEach(function (g) {
-      g.addEventListener("click", function () {
-        var p = pts[Number(g.getAttribute("data-pt-idx"))];
-        if (!p || !detail) return;
-        detail.textContent = (p.isStay ? p.label : ("Day " + p.day + "｜" + p.time + " " + p.label)) + (p.note ? " — " + p.note : "");
+    // Build legs (prefer pre-fetched OSRM road polylines, fall back to straight lines)
+    var cachedLegs = (DATA._routePolylines && DATA._routePolylines[state.activeItinDur]) || [];
+    var legs = [];
+    if (cachedLegs.length) {
+      legs = cachedLegs.map(function (lg, idx) {
+        var toStart = stops.length >= 2 && (lg.toVenueId === stops[0].venueId || (stops.length > 2 && lg.toVenueId === stops[1].venueId && idx >= cachedLegs.length - 2));
+        return { day: lg.day || 1, mode: lg.mode || "self-drive", coords: lg.coords || [], km: lg.km, min: lg.min, isReturn: toStart && idx >= Math.floor(cachedLegs.length / 2) };
       });
-    });
+    } else {
+      for (var i = 0; i < stops.length - 1; i++) {
+        var a = stops[i], b = stops[i + 1];
+        if (a.day !== b.day) continue;
+        if (haversineKm(a.lat, a.lng, b.lat, b.lng) < 0.03) continue;
+        var isRet = i >= Math.floor(stops.length / 2) && (b.venueId === stops[0].venueId || (stops.length > 2 && b.venueId === stops[1].venueId));
+        legs.push({ day: b.day, mode: b.travelMode, coords: [[a.lat, a.lng], [b.lat, b.lng]], isReturn: isRet });
+      }
+    }
+
+    if (summaryEl) {
+      summaryEl.textContent = "共 " + pins.length + " 個停靠點 · " + (cachedLegs.length ? "已載入實際道路折線" : "示意連線");
+    }
+
+    var presetInfo = buildRoutePresets(stops, pins, stays, days);
+    var activePresetId = presetInfo.defaultId;
+
+    function updateDetail(pin) {
+      if (!detail || !pin) return;
+      var seqTxt = pin.visits.map(function (v) { return "#" + v.seq + (v.time ? "(" + v.time + ")" : ""); }).join("、");
+      var noteTxt = pin.visits[0].note || pin.visits[0].openHours || "";
+      detail.textContent = pin.label + " [" + seqTxt + "]" + (noteTxt ? " — " + noteTxt : "");
+    }
+
+    var markersByPinIdx = [];
+    var hasLeaflet = Boolean(canvasEl && typeof window.L !== "undefined");
+
+    function applyPreset(presetId) {
+      activePresetId = presetId;
+      var pr = presetInfo.presets.find(function (p) { return p.id === presetId; }) || presetInfo.presets[0];
+      if (btnsBox) {
+        btnsBox.querySelectorAll("[data-preset]").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-preset") === activePresetId);
+        });
+      }
+      if (hasLeaflet && routeMapInstance) {
+        var bPts = pr.pts.map(function (p) { return [p.lat, p.lng]; });
+        if (bPts.length >= 2) {
+          routeMapInstance.fitBounds(bPts, { padding: [38, 38], maxZoom: 16 });
+        } else if (bPts.length === 1) {
+          routeMapInstance.setView(bPts[0], 15);
+        }
+      } else {
+        renderOfflineSvgMap(svgBox, stops, pins, stays, legs, pr.pts, updateDetail);
+      }
+    }
+
+    if (btnsBox) {
+      btnsBox.innerHTML = presetInfo.presets.map(function (p) {
+        return '<button type="button" class="route-view-btn' + (p.id === activePresetId ? " active" : "") + '" data-preset="' + esc(p.id) + '">' + esc(p.label) + "</button>";
+      }).join("");
+      btnsBox.querySelectorAll("[data-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () { applyPreset(btn.getAttribute("data-preset")); });
+      });
+    }
+
+    if (hasLeaflet) {
+      canvasEl.style.display = "";
+      svgBox.style.display = "none";
+      var map = window.L.map(canvasEl, { scrollWheelZoom: false, tap: true });
+      routeMapInstance = map;
+
+      var allPtsForRegion = pins.concat(stays);
+      var midLat = allPtsForRegion.reduce(function (acc, p) { return acc + p.lat; }, 0) / Math.max(1, allPtsForRegion.length);
+      var midLng = allPtsForRegion.reduce(function (acc, p) { return acc + p.lng; }, 0) / Math.max(1, allPtsForRegion.length);
+      var inTaiwan = midLat >= 21.5 && midLat <= 26.5 && midLng >= 118.0 && midLng <= 122.5;
+
+      var nlsc = window.L.tileLayer("https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}", {
+        attribution: "&copy; 內政部國土測繪中心 NLSC",
+        maxZoom: 18
+      });
+      var osm = window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap",
+        maxZoom: 19
+      });
+      var topo = window.L.tileLayer("https://a.tile.opentopomap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap &copy; OpenTopoMap",
+        maxZoom: 17
+      });
+
+      if (inTaiwan) {
+        var fellBack = false;
+        nlsc.on("tileerror", function () {
+          if (!fellBack) {
+            fellBack = true;
+            map.removeLayer(nlsc);
+            osm.addTo(map);
+          }
+        });
+        nlsc.addTo(map);
+        window.L.control.layers({ "台灣電子地圖": nlsc, "OSM 街道": osm, "地形圖": topo }, null, { position: "topright", collapsed: true }).addTo(map);
+      } else {
+        osm.addTo(map);
+        window.L.control.layers({ "OSM 街道": osm, "地形圖": topo }, null, { position: "topright", collapsed: true }).addTo(map);
+      }
+
+      legs.forEach(function (leg) {
+        if (!leg.coords || leg.coords.length < 2) return;
+        var isWalk = leg.mode === "walk";
+        var col = leg.isReturn ? "#6b7d8b" : MAP_COLORS[(leg.day - 1) % MAP_COLORS.length];
+        window.L.polyline(leg.coords, { color: "#ffffff", weight: isWalk ? 6 : 7.5, opacity: 0.85, lineCap: "round", lineJoin: "round" }).addTo(map);
+        window.L.polyline(leg.coords, {
+          color: col,
+          weight: isWalk ? 3.5 : 4.5,
+          opacity: leg.isReturn ? 0.65 : 0.92,
+          dashArray: isWalk ? "6 8" : (leg.isReturn ? "8 8" : null),
+          lineCap: "round",
+          lineJoin: "round"
+        }).addTo(map);
+      });
+
+      pins.forEach(function (pin, idx) {
+        var col = MAP_COLORS[pin.dIdx % MAP_COLORS.length];
+        var lbl = pin.visits.map(function (v) { return v.seq; }).join("·");
+        var icon = window.L.divIcon({
+          className: "",
+          html: '<div class="map-pin-badge" style="background:' + col + '">' + esc(lbl) + "</div>",
+          iconSize: [null, null],
+          iconAnchor: [14, 14]
+        });
+        var marker = window.L.marker([pin.lat, pin.lng], { icon: icon }).addTo(map);
+        marker.bindPopup(buildPopupHtml(pin));
+        marker.on("click", function () { updateDetail(pin); });
+        markersByPinIdx[idx] = marker;
+      });
+
+      stays.forEach(function (st) {
+        var sIcon = window.L.divIcon({
+          className: "",
+          html: '<div class="map-pin-stay"><span>宿</span></div>',
+          iconSize: [28, 28],
+          iconAnchor: [14, 14]
+        });
+        window.L.marker([st.lat, st.lng], { icon: sIcon }).addTo(map)
+          .bindPopup('<div class="map-popup-title">' + esc(st.label) + '</div><div class="map-popup-meta">' + esc(st.note) + "</div>");
+      });
+
+      applyPreset(activePresetId);
+      setTimeout(function () {
+        if (routeMapInstance) routeMapInstance.invalidateSize();
+      }, 150);
+    } else {
+      if (canvasEl) canvasEl.style.display = "none";
+      svgBox.style.display = "";
+      applyPreset(activePresetId);
+    }
+
+    if (stripBox) {
+      stripBox.innerHTML = pins.map(function (pin, idx) {
+        var col = MAP_COLORS[pin.dIdx % MAP_COLORS.length];
+        var lbl = pin.visits.map(function (v) { return v.seq; }).join("·");
+        return '<button type="button" class="route-stop-pill" data-strip-idx="' + idx + '">' +
+          '<span class="route-stop-num" style="background:' + col + '">' + esc(lbl) + "</span>" +
+          esc(shortLabel(pin.label)) + "</button>";
+      }).join("");
+      stripBox.querySelectorAll("[data-strip-idx]").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          var idx = Number(pill.getAttribute("data-strip-idx"));
+          var pin = pins[idx];
+          if (!pin) return;
+          stripBox.querySelectorAll(".route-stop-pill").forEach(function (p) { p.classList.remove("active"); });
+          pill.classList.add("active");
+          updateDetail(pin);
+          if (hasLeaflet && routeMapInstance && markersByPinIdx[idx]) {
+            routeMapInstance.setView([pin.lat, pin.lng], Math.max(routeMapInstance.getZoom(), 15), { animate: true });
+            markersByPinIdx[idx].openPopup();
+          }
+        });
+      });
+    }
 
     if (gmapsLink) {
-      if (dirWaypoints.length >= 2) {
-        gmapsLink.href = "https://www.google.com/maps/dir/" + dirWaypoints.join("/");
+      var uniqWps = [];
+      stops.forEach(function (s) {
+        var key = s.lat.toFixed(4) + "," + s.lng.toFixed(4);
+        if (uniqWps.length < 10 && !uniqWps.some(function (w) { return w.key === key; })) {
+          uniqWps.push({ key: key, val: s.lat + "," + s.lng });
+        }
+      });
+      if (uniqWps.length >= 2) {
+        gmapsLink.href = "https://www.google.com/maps/dir/" + uniqWps.map(function (w) { return w.val; }).join("/");
         gmapsLink.style.display = "";
       } else {
         gmapsLink.style.display = "none";
