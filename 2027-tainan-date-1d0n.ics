@@ -15,23 +15,23 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:2027-tainan-date-1d0n-d1-s1@trip-planner-kit
-DTSTAMP:20261229T152329Z
-DTSTART;TZID=Asia/Taipei:20270102T094000
-DTEND;TZID=Asia/Taipei:20270102T094500
-SUMMARY:雲林虎尾出發（早餐少吃留胃！）
-DESCRIPTION:多睡 40 分！今天全程吃爆台南美食
+DTSTAMP:20261229T153621Z
+DTSTART;TZID=Asia/Taipei:20270102T092500
+DTEND;TZID=Asia/Taipei:20270102T093000
+SUMMARY:雲林虎尾出發（提早 15 分穩卡阿財第一輪！）
+DESCRIPTION:早餐少吃留胃！今天全程吃爆
 LOCATION:雲林虎尾（出發點） (虎尾鎮)
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT30M
-DESCRIPTION:出發提醒：雲林虎尾出發（早餐少吃留胃！）
+DESCRIPTION:出發提醒：雲林虎尾出發（提早 15 分穩卡阿財第一輪！）
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-tainan-date-1d0n-d1-s2@trip-planner-kit
-DTSTAMP:20261229T152329Z
-DTSTART;TZID=Asia/Taipei:20270102T102800
-DTEND;TZID=Asia/Taipei:20270102T103500
+DTSTAMP:20261229T153621Z
+DTSTART;TZID=Asia/Taipei:20270102T101200
+DTEND;TZID=Asia/Taipei:20270102T102000
 SUMMARY:嘉義市接她上車會合
 DESCRIPTION:OSRM 34 分／緩衝 +20% 約 41 分
 LOCATION:嘉義市（接送會合點） (嘉義市)
@@ -43,95 +43,109 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-tainan-date-1d0n-d1-s3@trip-planner-kit
-DTSTAMP:20261229T152329Z
-DTSTART;TZID=Asia/Taipei:20270102T115000
-DTEND;TZID=Asia/Taipei:20270102T115800
-SUMMARY:停妥海安路地下停車場（美食戰區正中心）
+DTSTAMP:20261229T153621Z
+DTSTART;TZID=Asia/Taipei:20270102T113500
+DTEND;TZID=Asia/Taipei:20270102T114100
+SUMMARY:停妥海安路地下停車場（全程免移車大本營）
 DESCRIPTION:OSRM 62 分／緩衝 +20% 約 75 分；一次停妥免移車
 LOCATION:海安路地下停車場 (中西區)
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT30M
-DESCRIPTION:出發提醒：停妥海安路地下停車場（美食戰區正中心）
+DESCRIPTION:出發提醒：停妥海安路地下停車場（全程免移車大本營）
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-tainan-date-1d0n-d1-s4@trip-planner-kit
-DTSTAMP:20261229T152329Z
-DTSTART;TZID=Asia/Taipei:20270102T120500
-DTEND;TZID=Asia/Taipei:20270102T125500
-SUMMARY:第一棒：阿財牛肉湯（西門×保安店）第一輪
-DESCRIPTION:開門前卡 12:00 第一輪！點溫體牛肉湯＋芥蘭炒牛＋共吃牛肉燥飯，先吃 6 分飽留胃掃街
+DTSTAMP:20261229T153621Z
+DTSTART;TZID=Asia/Taipei:20270102T114700
+DTEND;TZID=Asia/Taipei:20270102T125000
+SUMMARY:第一棒：阿財牛肉湯（西門×保安店）搶第一輪！
+DESCRIPTION:已查證不可訂位、僅現場候位！11:47 開門前卡 12:00 第一輪免等 40 分；溫體牛＋芥蘭炒牛共吃 6 分飽
 LOCATION:阿財牛肉湯（西門×保安店） (中西區)
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT30M
-DESCRIPTION:出發提醒：第一棒：阿財牛肉湯（西門×保安店）第一輪
+DESCRIPTION:出發提醒：第一棒：阿財牛肉湯（西門×保安店）搶第一輪！
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-tainan-date-1d0n-d1-s5@trip-planner-kit
-DTSTAMP:20261229T152329Z
-DTSTART;TZID=Asia/Taipei:20270102T130500
-DTEND;TZID=Asia/Taipei:20270102T135500
-SUMMARY:第二棒：永樂市場必比登掃街（富盛號碗粿＋金得春捲＋阿松割包）
-DESCRIPTION:兩人分食攻略！每攤各買一份分著吃，一次制霸台南國華街三段老字號熟食
-LOCATION:富盛號碗粿（永樂市場必比登掃街） (中西區)
+DTSTAMP:20261229T153621Z
+DTSTART;TZID=Asia/Taipei:20270102T125800
+DTEND;TZID=Asia/Taipei:20270102T133500
+SUMMARY:第二棒：保安路阿鳳浮水虱目魚羹（兩人共吃一碗）
+DESCRIPTION:不塞重澱粉！脆彈虱目魚羹跟牛肉湯口感絕配，離阿財走 2 分
+LOCATION:阿鳳浮水虱目魚羹（保安路） (中西區)
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT30M
-DESCRIPTION:出發提醒：第二棒：永樂市場必比登掃街（富盛號碗粿＋金得春捲＋阿松割包）
+DESCRIPTION:出發提醒：第二棒：保安路阿鳳浮水虱目魚羹（兩人共吃一碗）
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-tainan-date-1d0n-d1-s6@trip-planner-kit
-DTSTAMP:20261229T152329Z
-DTSTART;TZID=Asia/Taipei:20270102T140500
-DTEND;TZID=Asia/Taipei:20270102T145500
-SUMMARY:第三棒：甜品茶飲 3 選 1（八寶彬圓仔惠／蜷尾家＋青山／阿卿杏仁茶）
-DESCRIPTION:鹹甜交錯解膩！八寶彬手工熱圓仔蜜芋頭（必比登），或切上方「她」選蜷尾家／阿卿杏仁茶
-LOCATION:八寶彬圓仔惠（國華街總店） (中西區)
+DTSTAMP:20261229T153621Z
+DTSTART;TZID=Asia/Taipei:20270102T134200
+DTEND;TZID=Asia/Taipei:20270102T141000
+SUMMARY:第三棒：林家白糖粿（現炸酥脆）＋青山茶行鮮奶茶
+DESCRIPTION:外酥內 Q 現炸白糖粿／蕃薯椪邊走邊吃零負擔，順路買青山茶行解膩
+LOCATION:林家白糖粿（友愛×國華街口） (中西區)
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT30M
-DESCRIPTION:出發提醒：第三棒：甜品茶飲 3 選 1（八寶彬圓仔惠／蜷尾家＋青山／阿卿杏仁茶）
+DESCRIPTION:出發提醒：第三棒：林家白糖粿（現炸酥脆）＋青山茶行鮮奶茶
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-tainan-date-1d0n-d1-s7@trip-planner-kit
-DTSTAMP:20261229T152329Z
+DTSTAMP:20261229T153621Z
+DTSTART;TZID=Asia/Taipei:20270102T141800
+DTEND;TZID=Asia/Taipei:20270102T145500
+SUMMARY:第四棒：古早味甜湯 3 選 1（八寶彬／蜷尾家／阿卿杏仁茶）
+DESCRIPTION:鹹甜交錯！八寶彬必比登手工熱圓仔蜜芋頭，或切上方「她」選蜷尾家／阿卿熱杏仁茶
+LOCATION:八寶彬圓仔惠（國華街總店） (中西區)
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:出發提醒：第四棒：古早味甜湯 3 選 1（八寶彬／蜷尾家／阿卿杏仁茶）
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-tainan-date-1d0n-d1-s8@trip-planner-kit
+DTSTAMP:20261229T153621Z
 DTSTART;TZID=Asia/Taipei:20270102T150500
-DTEND;TZID=Asia/Taipei:20270102T172000
-SUMMARY:消化 2 小時（不假文青！頑番拍貼卡比獸 ／ 續吃糯夫＋撸黑貓）
+DTEND;TZID=Asia/Taipei:20270102T171500
+SUMMARY:消化回血 2 小時（3 選 1：頑番拍貼雪花秀 ／ 預約雙人足體按摩 60 分 ／ 糯夫＋撸黑貓）
 DESCRIPTION:
 LOCATION:新光三越新天地（巨型卡比獸＋寶可夢耶誕樹＋橡子共和國） (中西區)
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT30M
-DESCRIPTION:出發提醒：消化 2 小時（不假文青！頑番拍貼卡比獸 ／ 續吃糯夫＋撸黑貓）
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-tainan-date-1d0n-d1-s8@trip-planner-kit
-DTSTAMP:20261229T152329Z
-DTSTART;TZID=Asia/Taipei:20270102T173000
-DTEND;TZID=Asia/Taipei:20270102T173800
-SUMMARY:海安路地下停車場取車北上花園夜市
-DESCRIPTION:開車 4 分鐘直達花園夜市！
-LOCATION:海安路地下停車場 (中西區)
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT30M
-DESCRIPTION:出發提醒：海安路地下停車場取車北上花園夜市
+DESCRIPTION:出發提醒：消化回血 2 小時（3 選 1：頑番拍貼雪花秀 ／ 預約雙人足體按摩 60 分 ／ 糯夫＋撸黑貓）
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-tainan-date-1d0n-d1-s9@trip-planner-kit
-DTSTAMP:20261229T152329Z
-DTSTART;TZID=Asia/Taipei:20270102T174500
+DTSTAMP:20261229T153621Z
+DTSTART;TZID=Asia/Taipei:20270102T172200
+DTEND;TZID=Asia/Taipei:20270102T173200
+SUMMARY:伴手禮：名東現烤蛋糕（放海安車廂）
+DESCRIPTION:就在海安停車場出口旁！買盒剛出爐南瓜乳酪／巧克力蛋糕放車上，接著免移車搭 Uber 去夜市！
+LOCATION:名東現烤蛋糕（海安×民生路口） (中西區)
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:出發提醒：伴手禮：名東現烤蛋糕（放海安車廂）
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-tainan-date-1d0n-d1-s10@trip-planner-kit
+DTSTAMP:20261229T153621Z
+DTSTART;TZID=Asia/Taipei:20270102T174200
 DTEND;TZID=Asia/Taipei:20270102T194500
 SUMMARY:終極壓軸：台南花園夜市（週六限定吃爆！）
-DESCRIPTION:17:45 錯峰搶先進場避開 19:30 人潮＋卡免費車位！全熟食攻略：二師兄滷味、統大碳烤雞排、陳記麻辣鴨血、紅妃大腸香腸、東東拔絲地瓜
+DESCRIPTION:老司機神技：車留海安搭 Uber 6 分往返（~NT$240 買 0 塞車、0 找車位）！全熟食攻略：二師兄滷味、統大雞排、陳記麻辣鴨血、紅妃大腸香腸、東東拔絲地瓜
 LOCATION:台南花園夜市 (北區)
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -140,12 +154,12 @@ DESCRIPTION:出發提醒：終極壓軸：台南花園夜市（週六限定吃�
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-tainan-date-1d0n-d1-s10@trip-planner-kit
-DTSTAMP:20261229T152329Z
+UID:2027-tainan-date-1d0n-d1-s11@trip-planner-kit
+DTSTAMP:20261229T153621Z
 DTSTART;TZID=Asia/Taipei:20270102T210000
 DTEND;TZID=Asia/Taipei:20270102T211000
 SUMMARY:送她平安返抵嘉義市
-DESCRIPTION:花園夜市就在北區，逛完直接北上（OSRM 59 分／緩衝 71 分）
+DESCRIPTION:北上返程順暢（OSRM 59 分／緩衝 71 分）
 LOCATION:嘉義市（接送會合點） (嘉義市)
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -154,12 +168,12 @@ DESCRIPTION:出發提醒：送她平安返抵嘉義市
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-tainan-date-1d0n-d1-s11@trip-planner-kit
-DTSTAMP:20261229T152329Z
+UID:2027-tainan-date-1d0n-d1-s12@trip-planner-kit
+DTSTAMP:20261229T153621Z
 DTSTART;TZID=Asia/Taipei:20270102T215500
 DTEND;TZID=Asia/Taipei:20270102T220500
 SUMMARY:平安返抵雲林虎尾
-DESCRIPTION:22:00 前吃飽喝足舒服回家！
+DESCRIPTION:22:00 前吃飽喝足＋帶伴手禮舒服回家！
 LOCATION:雲林虎尾（出發點） (虎尾鎮)
 BEGIN:VALARM
 ACTION:DISPLAY
